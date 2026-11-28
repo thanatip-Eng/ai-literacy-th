@@ -231,6 +231,82 @@ test('field scenarios never become part of the scored core', () => {
   }
 });
 
+test('the style axis has a balanced six-item block with both ends spelled out', () => {
+  const axis = content.styleAxis;
+  assert.ok(axis, 'styleAxis block is required');
+  for (const key of ['name', 'short']) {
+    for (const lang of ['th', 'en']) {
+      assert.ok(axis[key] && axis[key][lang] && axis[key][lang].trim(), `styleAxis.${key}.${lang}`);
+    }
+  }
+  for (const side of ['low', 'high']) {
+    for (const lang of ['th', 'en']) {
+      assert.ok(axis.poles[side][lang] && axis.poles[side][lang].trim(), `styleAxis.poles.${side}.${lang}`);
+    }
+  }
+  assert.equal(axis.items.length, 6, 'the style block is 6 items');
+  // three a side, or agreeing with everything would tip the score to one pole
+  for (const pole of ['task', 'idea']) {
+    assert.equal(axis.items.filter(i => i.pole === pole).length, 3,
+      `the style block needs exactly 3 ${pole}-pole items to stay balanced`);
+  }
+  for (const [i, item] of axis.items.entries()) {
+    for (const lang of ['th', 'en']) {
+      assert.ok(item[lang] && item[lang].trim(), `styleAxis.items[${i}].${lang}`);
+    }
+    // the owner asked for these: a Likert item on a bipolar axis is unreadable
+    // without knowing what answering 1 and answering 5 would actually look like
+    for (const side of ['low', 'high']) {
+      for (const lang of ['th', 'en']) {
+        assert.ok(item.ends && item.ends[side] && item.ends[side][lang] && item.ends[side][lang].trim(),
+          `styleAxis.items[${i}].ends.${side}.${lang}`);
+      }
+    }
+    assert.equal(item.reverse, undefined,
+      'the style block scores by pole, not by reverse — a reverse flag here would be scored twice');
+    assert.equal(item.examples, undefined,
+      'style items are the same for every field, so an examples block would mean they were copied from a core item');
+  }
+});
+
+test('the style axis has three bands and cuts that leave room for all of them', () => {
+  const axis = content.styleAxis;
+  assert.deepEqual(axis.bands.map(b => b.key), ['task', 'mixed', 'idea']);
+  for (const band of axis.bands) {
+    for (const lang of ['th', 'en']) {
+      assert.ok(band.label[lang] && band.label[lang].trim(), `band ${band.key}.label.${lang}`);
+    }
+  }
+  const {low, high} = axis.cut;
+  assert.ok(Number.isInteger(low) && Number.isInteger(high), 'both cuts are whole percentages');
+  assert.ok(low > 0 && high < 100, 'a cut at 0 or 100 would empty one of the bands');
+  assert.ok(high > low + 1, 'the middle band needs at least one score of its own');
+});
+
+test('all twelve quadrant x style cells are written in both languages', () => {
+  const axis = content.styleAxis;
+  const quadrants = Object.keys(content.partnership.quadrants);
+  const expected = quadrants.flatMap(q => axis.bands.map(b => `${q}_${b.key}`));
+  assert.deepEqual(Object.keys(axis.cells).sort(), expected.slice().sort(),
+    'every quadrant needs all three style cells, and nothing else');
+  const seen = new Set();
+  for (const [key, cell] of Object.entries(axis.cells)) {
+    assert.ok(cell.en && cell.en.trim(), `cell ${key} has no English name`);
+    for (const lang of ['th', 'en']) {
+      assert.ok(cell.text && cell.text[lang] && cell.text[lang].trim(), `cell ${key}.text.${lang}`);
+    }
+    // a nickname is optional (the two cells named after their own quadrant have
+    // none) but when it is there it needs both languages, like every other string
+    if (cell.nick) {
+      for (const lang of ['th', 'en']) {
+        assert.ok(cell.nick[lang] && cell.nick[lang].trim(), `cell ${key}.nick.${lang}`);
+      }
+    }
+    assert.ok(!seen.has(cell.text.th), `cell ${key} repeats another cell's Thai description`);
+    seen.add(cell.text.th);
+  }
+});
+
 test('the outside view reads the same result at three levels, for three audiences', () => {
   const view = content.outsideView;
   assert.ok(view, 'outsideView block is required');

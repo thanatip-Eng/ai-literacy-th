@@ -233,19 +233,34 @@ test('the without-AI card is rendered from its own two subtraits', () => {
   assert.match(html, /mean < 40 \? 'withoutAiLow' : \(mean < 70 \? 'withoutAiMid' : 'withoutAiHigh'\)/);
 });
 
-test('submissions are tagged as the v5 item set', () => {
-  assert.doesNotMatch(html, /version: 'v[1-4]'/);
-  assert.match(html, /version: 'v5'/);
+test('submissions are tagged as the v6 item set', () => {
+  // The style block makes the public run 36 answers long — the same length as a
+  // v5 student row — so rawAnswers no longer tells the vintage on its own and
+  // this tag is the only thing that separates them.
+  assert.doesNotMatch(html, /version: 'v[1-5]'/);
+  assert.match(html, /version: 'v6'/);
 });
 
 test('the field block is appended to the quiz and kept out of the core score', () => {
   assert.match(html, /const CORE_COUNT = CORE_QS\.length;/);
   assert.match(html, /function rebuildQuestionList\(\)\{/);
-  assert.match(html, /QS = CORE_QS\.concat\(extra\);/);
-  // scoring reads the core slice only, whatever the field block added
+  assert.match(html, /QS = CORE_QS\.concat\(field, style\);/);
+  // scoring reads the core slice only, whatever the two extra blocks added
   assert.match(html, /const partnershipAnswers = answers\.slice\(SKILL_COUNT, CORE_COUNT\);/);
   assert.match(html, /answers\.slice\(CORE_COUNT, CORE_COUNT \+ items\.length\)/);
   assert.match(html, /id="rFieldCheck" hidden/);
+});
+
+test('the style block sits after the field block, so neither moves the other', () => {
+  // The field block must stay at a fixed offset: it is only ever present for a
+  // student with a field, while everyone answers the style block. Putting style
+  // first would shift the field answers depending on who is taking it.
+  assert.match(html, /function styleStart\(\)\{\s*return CORE_COUNT \+ fieldItemsFor\(userDiscipline\)\.length;/);
+  assert.match(html, /const start = styleStart\(\);\s*return CORE\.styleScore\(STYLE_ITEMS, answers\.slice\(start, start \+ STYLE_ITEMS\.length\)\)/);
+  // the bipolar axis never reaches the placement, the quadrant or the composite
+  assert.doesNotMatch(html, /quadrantPlacement\([^)]*style/i);
+  assert.doesNotMatch(html, /partnershipComposite\([^)]*style/i);
+  assert.match(html, /id="rStyle" hidden/);
 });
 
 test('both downloadable images carry the same credit line as the site footer', () => {

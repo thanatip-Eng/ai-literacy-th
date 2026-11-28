@@ -146,6 +146,16 @@
     margin-top:14px;padding:10px 14px;border-left:3px solid var(--teal);
     background:#f3f8f7;border-radius:0 10px 10px 0;font-size:1rem;line-height:1.5;color:var(--ink)
   }
+  .qends{margin-top:14px;display:grid;gap:7px}
+  .qends .qend{
+    display:flex;gap:9px;align-items:flex-start;font-size:.95rem;line-height:1.45;
+    color:var(--muted)
+  }
+  .qends .qend-n{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;margin-top:1px;
+    display:grid;place-items:center;font-family:"Chakra Petch",sans-serif;
+    font-size:.72rem;font-weight:700;background:#EFE4E9;color:#8A5A6E
+  }
   .qexample .tagline{
     display:block;font-family:"Chakra Petch",sans-serif;font-size:.7rem;font-weight:600;
     letter-spacing:.06em;color:var(--teal);margin-bottom:2px
@@ -187,6 +197,44 @@
   .without-ai{border-left:4px solid var(--amber)}
   .without-ai-alert{background:#fdf4e7;border-color:#C9822F}
   .field-check{border-left:4px solid var(--teal)}
+  /* The style card. Its own hue, and a meter with no figure on it: the pin
+     says where between two described ways of working the person sits. */
+  .style-card{border-left:4px solid #8A5A6E}
+  .style-meter{margin:16px 0 18px}
+  .style-poles{
+    display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;
+    font-family:"Chakra Petch",sans-serif;font-size:.74rem;font-weight:600;
+    letter-spacing:.04em;color:var(--muted)
+  }
+  /* The "you are here" tag goes above the pin, not below it: below is where the
+     band names live, and the two read as one smudged label when they stack. */
+  .style-track{display:flex;gap:3px;position:relative;margin:42px 0 10px}
+  .style-seg{height:12px;border-radius:6px;background:#E6DED2}
+  .style-seg.on{background:linear-gradient(90deg,#8A5A6E,#A8788A)}
+  .style-pin{position:absolute;top:-6px;transform:translateX(-50%);display:grid;
+    justify-items:center;gap:3px}
+  .style-pin-dot{
+    width:16px;height:16px;border-radius:50%;background:#fff;
+    border:4px solid #6E4356;box-shadow:0 2px 6px rgba(33,28,22,.3)
+  }
+  .style-pin-label{
+    position:absolute;bottom:26px;white-space:nowrap;
+    font-family:"Chakra Petch",sans-serif;font-size:.72rem;font-weight:700;
+    letter-spacing:.04em;color:#6E4356
+  }
+  .style-seg-labels{display:flex;gap:3px;margin-top:6px}
+  .style-seg-label{
+    text-align:center;font-family:"Chakra Petch",sans-serif;font-size:.78rem;
+    font-weight:600;color:var(--muted)
+  }
+  .style-seg-label.on{color:#6E4356;font-weight:700}
+  .style-cell-name{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin-top:4px
+  }
+  .style-cell-main{
+    font-family:"Chakra Petch",sans-serif;font-size:1.06rem;font-weight:700;color:var(--ink)
+  }
+  .style-cell-en{font-size:.82rem;color:var(--muted)}
   .outside-view{border-left:4px solid var(--ink)}
   .ov-rows{display:grid;gap:14px}
   .ov-row p{margin:4px 0 0;line-height:1.6}
@@ -254,11 +302,27 @@
   .quadrant-hero .quadrant-hero-name{
     font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:2rem;line-height:1.15;
     margin:10px 0 6px;position:relative;
+    display:flex;flex-wrap:wrap;gap:0 9px;
   }
+  .quadrant-hero .hero-name-part{white-space:nowrap}
+  .quadrant-hero .quadrant-hero-nick{
+    font-size:.86rem;line-height:1.4;opacity:.82;margin-top:3px
+  }
+  /* The three readings, side by side: it is a table of contents for the cards
+     below, which is why each column is labelled rather than run into prose. */
   .quadrant-hero .quadrant-hero-axes{
-    font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:.92rem;
-    letter-spacing:.04em;opacity:.92;position:relative;
+    font-family:"Chakra Petch",sans-serif;position:relative;margin-top:11px;
+    display:flex;flex-wrap:wrap;gap:0
   }
+  .quadrant-hero .hero-axis{
+    display:flex;flex-direction:column;gap:1px;padding:0 11px;flex:1 1 0;min-width:0;
+    border-left:1px solid rgba(255,255,255,.26)
+  }
+  .quadrant-hero .hero-axis:first-child{padding-left:0;border-left:0}
+  .quadrant-hero .hero-axis-k{
+    font-size:.68rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.72
+  }
+  .quadrant-hero .hero-axis-v{font-size:1.02rem;font-weight:700;letter-spacing:.02em}
   .quadrant-hero .quadrant-hero-short{
     font-size:.88rem;opacity:.88;margin-top:8px;position:relative;font-style:italic;
   }
@@ -1143,6 +1207,7 @@
       <div class="lvl-tag" id="qLvlTag"></div>
       <div class="qtext" id="qText"></div>
       <p class="qexample" id="qExample" hidden></p>
+      <div class="qends" id="qEnds" hidden></div>
       <div class="scale" id="qScale" role="radiogroup" aria-labelledby="qText"></div>
     </div>
 
@@ -1160,10 +1225,13 @@
         <img class="quadrant-hero-avatar" id="rQuadrantHeroAvatar" alt="" />
         <div class="quadrant-hero-text">
           <div class="quadrant-hero-name" id="rQuadrantHeroName">—</div>
-          <div class="quadrant-hero-axes" id="rQuadrantHeroAxes"></div>
+          <div class="quadrant-hero-nick" id="rQuadrantHeroNick" hidden></div>
           <p class="quadrant-hero-short" id="rQuadrantHeroShort"></p>
         </div>
       </div>
+      <!-- Full width, below the portrait rather than beside it: three columns
+           squeezed into the text column wrap onto two rows on a phone. -->
+      <div class="quadrant-hero-axes" id="rQuadrantHeroAxes"></div>
       <p class="quadrant-hero-blurb" id="rQuadrantHeroBlurb"></p>
       <div class="res-meta" id="rMeta"></div>
     </div>
@@ -1206,6 +1274,17 @@
       <p class="without-ai-intro" data-i18n="withoutAiIntro">สองด้านนี้บอกว่าอะไรจะเหลืออยู่กับคุณเมื่อเครื่องมือถูกปิด — เช่น ในห้องสอบ</p>
       <div class="without-ai-rows" id="rWithoutAiRows"></div>
       <p class="without-ai-msg" id="rWithoutAiMsg"></p>
+    </div>
+
+    <!-- Tier 1 · the third reading. A meter with no number on it, on purpose:
+         neither end of this axis is the better one, so a figure here would be
+         read as a score to raise. The pin says where, the text says what. -->
+    <div class="card style-card" id="rStyle" hidden>
+      <h4 class="without-ai-head" id="rStyleHead"></h4>
+      <p class="without-ai-intro" id="rStyleIntro"></p>
+      <div class="style-meter" id="rStyleMeter"></div>
+      <div class="style-cell-name" id="rStyleCellName"></div>
+      <p class="without-ai-msg" id="rStyleCellText"></p>
     </div>
 
     <!-- Tier 1 · the scenarios written for the student's own field -->
@@ -1289,6 +1368,9 @@
           <span data-i18n="profileHead">ทักษะการใช้ AI ของคุณ</span>
         </div>
         <div class="profile" id="rProfile"></div>
+        <!-- Said here rather than left to be inferred: someone who reaches the
+             top bar and sees three of them will read it as a ceiling. -->
+        <p class="mini bridge-line" data-i18n="profileScopeNote">แบบประเมินนี้วัด 3 ระดับแรกจากกรอบทั้งหมด 5 ระดับ — ระดับ 4 (ฝึกและดูแลโมเดล) และ 5 (เชี่ยวชาญเฉพาะทาง) เป็นเส้นทางต่อของสายอาชีพ AI ไม่ได้วัดในแบบประเมินนี้</p>
 
         <div id="rPartnershipWrap" hidden>
           <div class="section-h with-logo">
@@ -1514,6 +1596,14 @@ const DISCIPLINES = CONTENT.disciplines || [];
 const DISCIPLINE_ADVICE = CONTENT.disciplineAdvice || {};
 const FIELD_ITEMS = CONTENT.fieldItems || {};
 const FIELD_VERDICT = CONTENT.fieldVerdict || {};
+/* The style axis is a third reading, not a third score to beat: it says what a
+   person points AI at, and neither end is the better one. It is kept out of the
+   placement, the quadrant and the composite on purpose — see content/app-content.js. */
+const STYLE_AXIS = CONTENT.styleAxis || null;
+const STYLE_ITEMS = (STYLE_AXIS && STYLE_AXIS.items) || [];
+/* Its own hue, so the third reading is not mistaken for more of either of the
+   two scored ones: teal is skill, the warm orange is partnership. */
+const STYLE_COLOR = '#8A5A6E';
 const PARTNERSHIP_GROUPS = CONTENT.partnershipGroups || [];
 const OUTSIDE_VIEW = CONTENT.outsideView || {};
 const REFLECT_PROMPTS = CONTENT.reflectPrompts || {};
@@ -1803,10 +1893,17 @@ function studentMode(){ return !!CONNECT_MODE || demoCanvas(); }
 function fieldItemsFor(discipline){
   return (discipline && FIELD_ITEMS[discipline.code]) || [];
 }
+/* Everyone answers the style block, so it goes after the field block rather than
+   before it: that keeps the field answers at a fixed offset (CORE_COUNT) whether
+   or not the style block exists, and styleStart moves instead. */
+function styleStart(){
+  return CORE_COUNT + fieldItemsFor(userDiscipline).length;
+}
 function rebuildQuestionList(){
-  const extra = fieldItemsFor(userDiscipline)
+  const field = fieldItemsFor(userDiscipline)
     .map((item, i) => ({kind: 'field', itemIndex: i}));
-  QS = CORE_QS.concat(extra);
+  const style = STYLE_ITEMS.map((item, i) => ({kind: 'style', itemIndex: i}));
+  QS = CORE_QS.concat(field, style);
   TOTAL = QS.length;
   answers = new Array(TOTAL).fill(null);
   idx = 0;
@@ -1950,6 +2047,31 @@ function renderQExample(itemObj){
   box.append(tag, document.createTextNode(tx(set)));
   box.hidden = false;
 }
+/* A Likert item on a bipolar axis is unreadable on its own: "ค่อนข้างจริง" of
+   what, against what? So each style item shows what answering 1 and answering 5
+   would actually look like, and the person places themselves between two
+   described situations instead of rating an abstraction. */
+function renderQEnds(itemObj){
+  const box = document.getElementById('qEnds');
+  if(!box) return;
+  const ends = itemObj && itemObj.ends;
+  if(!ends){ box.hidden = true; box.textContent = ''; return; }
+  box.textContent = '';
+  const scaleMax = SCALE.length;
+  [['low', 1], ['high', scaleMax]].forEach(([side, n]) => {
+    if(!ends[side]) return;
+    const row = document.createElement('div');
+    row.className = 'qend';
+    const num = document.createElement('span');
+    num.className = 'qend-n';
+    num.textContent = String(n);
+    const txt = document.createElement('span');
+    txt.textContent = tx(ends[side]);
+    row.append(num, txt);
+    box.appendChild(row);
+  });
+  box.hidden = false;
+}
 function renderQ(){
   const item = QS[idx];
   const pill = document.getElementById('qPill');
@@ -1967,6 +2089,12 @@ function renderQ(){
     pillColor = PARTNERSHIP ? PARTNERSHIP.color : '#B5642A';
     lvlTagText = userDiscipline ? tx(userDiscipline.label) : '';
     qText = itemObj ? tx(itemObj) : '';
+  } else if(item.kind === 'style'){
+    itemObj = STYLE_ITEMS[item.itemIndex];
+    pillText = t('stylePill');
+    pillColor = STYLE_COLOR;
+    lvlTagText = STYLE_AXIS ? `${tx(STYLE_AXIS.name)} · ${currentLang === 'th' ? STYLE_AXIS.name.en : STYLE_AXIS.name.th}` : '';
+    qText = itemObj ? tx(itemObj) : '';
   } else {
     const L = ASSESSABLE[item.levelIndex];
     itemObj = L.items[item.itemIndex];
@@ -1983,6 +2111,7 @@ function renderQ(){
   document.getElementById('qLvlTag').textContent = lvlTagText;
   document.getElementById('qText').textContent = qText;
   renderQExample(itemObj);
+  renderQEnds(itemObj);
   document.getElementById('backBtn').style.visibility = idx===0 ? 'hidden':'visible';
 
   renderScale();
@@ -2062,6 +2191,27 @@ function fieldBlockScore(){
   if(!given.length) return null;
   const mean = given.reduce((sum, v) => sum + v, 0) / given.length;
   return Math.round((mean / 4) * 100);
+}
+
+/* Bipolar, so 50 is "both", not "middling". The arithmetic lives in
+   assessment-core (styleScore / styleBand) and the cuts live in content. */
+function styleBlockScore(){
+  if(!STYLE_ITEMS.length) return null;
+  const start = styleStart();
+  return CORE.styleScore(STYLE_ITEMS, answers.slice(start, start + STYLE_ITEMS.length));
+}
+function styleBandKey(){
+  return STYLE_AXIS ? CORE.styleBand(styleBlockScore(), STYLE_AXIS.cut) : null;
+}
+function styleBandLabel(band){
+  if(!STYLE_AXIS || !band) return null;
+  const found = STYLE_AXIS.bands.find(b => b.key === band);
+  return found ? found.label : null;
+}
+function styleCell(quadrantKey){
+  if(!STYLE_AXIS) return null;
+  const key = CORE.styleCellKey(quadrantKey, styleBandKey());
+  return key ? (STYLE_AXIS.cells[key] || null) : null;
 }
 
 function renderFieldCheck(){
@@ -2146,8 +2296,10 @@ function buildConnectPayload(pcts, placement, partnership){
     learning: subs.learning || 0,
     privacy: subs.privacy || 0,
     score_subtrait: scoreSubtrait,
-    version: 'v5',
+    version: 'v6',
     fieldScore: fieldBlockScore() === null ? '' : String(fieldBlockScore()),
+    styleScore: styleBlockScore() === null ? '' : String(styleBlockScore()),
+    styleBand: styleBandKey() || '',
     quadrant: partnership.quadrant,
     weakTags: weakTags,
     rawAnswers: answers.join(','),
@@ -2242,7 +2394,7 @@ async function submitMicroFeedback(){
     note: document.getElementById('mfbNote').value.trim().slice(0, 500),
     quadrant: (window.__res && window.__res.partnership) ? window.__res.partnership.quadrant : '',
     lang: currentLang,
-    version: 'v5',
+    version: 'v6',
     aud: canvasView() ? 'canvas' : 'public'
   };
   const form = new FormData();
@@ -2687,6 +2839,7 @@ function renderResult(pcts, placement, THRESH, partnership){
   renderHero(partnership, placement);
   renderPartnership(partnership, placement, pcts);
   renderWithoutAI(partnership);
+  renderStyleCard(partnership ? partnership.quadrant : null);
   renderFieldCheck();
   renderOutsideView(partnership);
   renderReflect(partnership);
@@ -2700,6 +2853,83 @@ function renderResult(pcts, placement, THRESH, partnership){
    two subtraits are the ones that notice: what you can still do, and whether you
    are willing to stay with something hard. They get their own card because a bar
    buried among eight says nothing, and this is the point of the whole thing. */
+/* The style card. The meter is built here rather than in the markup so the two
+   cut values exist in exactly one place (content → styleAxis.cut): change them
+   once the real distribution is in, and the band widths follow. */
+function renderStyleCard(quadrantKey){
+  const box = document.getElementById('rStyle');
+  if(!box) return;
+  const score = styleBlockScore();
+  const band = styleBandKey();
+  if(!STYLE_AXIS || score === null || !band){ box.hidden = true; return; }
+  const q = PARTNERSHIP && PARTNERSHIP.quadrants[quadrantKey];
+  const cell = styleCell(quadrantKey);
+  const bandLabel = styleBandLabel(band);
+
+  document.getElementById('rStyleHead').textContent = t('styleCardHead');
+  document.getElementById('rStyleIntro').textContent = t('styleCardIntro');
+
+  const meter = document.getElementById('rStyleMeter');
+  meter.textContent = '';
+  const low = STYLE_AXIS.cut.low, high = STYLE_AXIS.cut.high;
+  const widths = {task: low, mixed: high - low, idea: 100 - high};
+  const poles = document.createElement('div');
+  poles.className = 'style-poles';
+  const poleLow = document.createElement('span');
+  poleLow.textContent = '← ' + tx(STYLE_AXIS.poles.low);
+  const poleHigh = document.createElement('span');
+  poleHigh.textContent = tx(STYLE_AXIS.poles.high) + ' →';
+  poles.append(poleLow, poleHigh);
+  const track = document.createElement('div');
+  track.className = 'style-track';
+  const labels = document.createElement('div');
+  labels.className = 'style-seg-labels';
+  STYLE_AXIS.bands.forEach(b => {
+    const on = b.key === band;
+    const seg = document.createElement('div');
+    seg.className = 'style-seg' + (on ? ' on' : '');
+    seg.style.flexGrow = String(widths[b.key] || 1);
+    track.appendChild(seg);
+    const lab = document.createElement('div');
+    lab.className = 'style-seg-label' + (on ? ' on' : '');
+    lab.style.flexGrow = String(widths[b.key] || 1);
+    lab.textContent = tx(b.label);
+    labels.appendChild(lab);
+  });
+  // Kept away from the very ends so the "you are here" tag stays inside the
+  // card; the exact figure is deliberately not shown, so nothing is lost.
+  const pin = document.createElement('div');
+  pin.className = 'style-pin';
+  pin.style.left = Math.min(92, Math.max(8, score)) + '%';
+  const dot = document.createElement('span');
+  dot.className = 'style-pin-dot';
+  const tag = document.createElement('span');
+  tag.className = 'style-pin-label';
+  tag.textContent = t('styleYouAreHere');
+  pin.append(tag, dot);
+  track.appendChild(pin);
+  meter.append(poles, track, labels);
+
+  const nameEl = document.getElementById('rStyleCellName');
+  nameEl.textContent = '';
+  const main = document.createElement('span');
+  main.className = 'style-cell-main';
+  main.textContent = cell && cell.nick
+    ? tx(cell.nick)
+    : [q && tx(q.name), bandLabel && tx(bandLabel)].filter(Boolean).join(' · ');
+  nameEl.appendChild(main);
+  const en = cell && cell.en;
+  if(en){
+    const sub = document.createElement('span');
+    sub.className = 'style-cell-en';
+    sub.textContent = en;
+    nameEl.appendChild(sub);
+  }
+  document.getElementById('rStyleCellText').textContent =
+    cell && cell.text ? tx(cell.text) : '';
+  box.hidden = false;
+}
+
 const WITHOUT_AI_KEYS = ['self_reliance', 'effort', 'self_trust'];
 function renderWithoutAI(partnership){
   const box = document.getElementById('rWithoutAI');
@@ -3023,14 +3253,59 @@ function renderHero(partnership, placement){
   hero.style.boxShadow = `0 24px 50px -26px ${dark}`;
   const avatar = document.getElementById('rQuadrantHeroAvatar');
   if(avatar) avatar.src = `assets/quadrant-${partnership.quadrant}.png`;
-  document.getElementById('rQuadrantHeroName').textContent =
-    `${tx(q.name)} · ${currentLang === 'th' ? q.name.en : q.name.th}`;
+  /* The headline is the compound name — the quadrant plus the style band —
+     because the two together are what the person actually is; the nickname and
+     the English name sit under it. With no style answers (a demo profile) it
+     falls back to the quadrant alone, in both languages as before. */
+  const band = styleBandKey();
+  const bandLabel = styleBandLabel(band);
+  const cell = styleCell(partnership.quadrant);
+  const nameEl = document.getElementById('rQuadrantHeroName');
+  const nickEl = document.getElementById('rQuadrantHeroNick');
+  if(bandLabel){
+    /* Two spans, not one string: Thai has no spaces inside a word, so a single
+       long line breaks in the middle of สายไอเดีย. Each half is kept whole and
+       the line wraps at the separator instead. */
+    nameEl.textContent = '';
+    [`${tx(q.name)} ·`, tx(bandLabel)].forEach(part => {
+      const span = document.createElement('span');
+      span.className = 'hero-name-part';
+      span.textContent = part;
+      nameEl.appendChild(span);
+    });
+    if(nickEl){
+      const en = `${q.name.en} · ${bandLabel.en}`;
+      nickEl.textContent = cell && cell.nick ? `${tx(cell.nick)} — ${en}` : en;
+      nickEl.hidden = false;
+    }
+  } else {
+    nameEl.textContent = `${tx(q.name)} · ${currentLang === 'th' ? q.name.en : q.name.th}`;
+    if(nickEl){ nickEl.textContent = ''; nickEl.hidden = true; }
+  }
   const skillLabel = placement > 0
     ? t('skillLevelTpl').replace('{n}', placement)
     : t('skillLevelP0');
-  document.getElementById('rQuadrantHeroAxes').textContent = t('quadrantSubTpl')
-    .replace('{skill}', skillLabel)
-    .replace('{p}', partnership.composite);
+  /* Three columns, not one sentence: this strip is the table of contents for
+     the three readings below it, so each one needs its own heading and value. */
+  const axes = document.getElementById('rQuadrantHeroAxes');
+  axes.textContent = '';
+  const cols = [
+    {k: t('heroAxisSkill'), v: skillLabel},
+    {k: t('heroAxisPartnership'), v: `${partnership.composite}%`}
+  ];
+  if(bandLabel && STYLE_AXIS) cols.push({k: tx(STYLE_AXIS.short), v: tx(bandLabel)});
+  cols.forEach(col => {
+    const cellEl = document.createElement('div');
+    cellEl.className = 'hero-axis';
+    const k = document.createElement('span');
+    k.className = 'hero-axis-k';
+    k.textContent = col.k;
+    const v = document.createElement('span');
+    v.className = 'hero-axis-v';
+    v.textContent = col.v;
+    cellEl.append(k, v);
+    axes.appendChild(cellEl);
+  });
   document.getElementById('rQuadrantHeroShort').textContent = tx(q.short);
   document.getElementById('rQuadrantHeroBlurb').textContent = tx(q.blurb);
   document.getElementById('rQuadrantHeroNudge').textContent = tx(q.nudge);
@@ -3557,9 +3832,23 @@ async function generateResultImage(lang){
     ctx.textBaseline = 'alphabetic';
   }
 
-  // quadrant name TH (or current lang) + secondary
-  const primaryName = q ? q.name[lang] : L18.imgP0Name;
-  const secondaryName = q ? (lang === 'th' ? q.name.en : q.name.th) : '';
+  /* Quadrant name + secondary. With a style band the card carries the compound
+     name, the same one the hero shows, and the nickname goes underneath — the
+     downloaded image is the part that gets reposted, so it should say the same
+     thing the page said. The axes line below is left alone: a third clause
+     there would be truncated on the narrower names. */
+  const imgBand = styleBandLabel(styleBandKey());
+  const imgCell = q ? styleCell(partnership && partnership.quadrant) : null;
+  const primaryName = q
+    ? (imgBand ? `${q.name[lang]} · ${imgBand[lang]}` : q.name[lang])
+    : L18.imgP0Name;
+  let secondaryName = q ? (lang === 'th' ? q.name.en : q.name.th) : '';
+  if(q && imgBand){
+    const enCompound = `${q.name.en} · ${imgBand.en}`;
+    secondaryName = imgCell && imgCell.nick
+      ? `${imgCell.nick[lang]} — ${enCompound}`
+      : enCompound;
+  }
 
   ctx.fillStyle = TEXT;
   ctx.font = '600 46px "Chakra Petch", sans-serif';
@@ -3922,8 +4211,22 @@ function runDemo(profileKey){
     userRole = ROLES.find(r => r.code === 'student') || ROLES[0];
     userDiscipline = null;
   }
+  /* Each quadrant previews a different style band, so clicking through the four
+     demo links shows four of the twelve cells rather than the same one. Any of
+     the twelve can be opened directly with &style=task|mixed|idea. */
+  const askedStyle = new URLSearchParams(location.search).get('style');
+  const demoBand = ['task', 'mixed', 'idea'].includes(askedStyle)
+    ? askedStyle
+    : ({novice: 'task', coach: 'idea', autopilot: 'task', director: 'idea'})[key];
   rebuildQuestionList();
   QS.forEach((q, i) => {
+    if(q.kind === 'style'){
+      const item = STYLE_ITEMS[q.itemIndex];
+      if(demoBand === 'mixed'){ answers[i] = 2; return; }
+      const agreeWith = demoBand === 'task' ? 'task' : 'idea';
+      answers[i] = (item && item.pole === agreeWith) ? 4 : 0;
+      return;
+    }
     if(q.kind === 'field'){
       const item = fieldItemsFor(userDiscipline)[q.itemIndex];
       const strong = highPartnership ? 3 : 1;

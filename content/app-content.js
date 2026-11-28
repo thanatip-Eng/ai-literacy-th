@@ -92,6 +92,13 @@
         fieldPill: "สถานการณ์ในสายของคุณ",
         fieldCheckHead: "📌 สถานการณ์ในสาขาที่คุณเรียน",
         fieldCheckScoreLabel: "คะแนนสถานการณ์ตามสาขาที่เรียน",
+        profileScopeNote: "แบบประเมินนี้วัด 3 ระดับแรกจากกรอบทั้งหมด 5 ระดับ — ระดับ 4 (ฝึกและดูแลโมเดล) และ 5 (เชี่ยวชาญเฉพาะทาง) เป็นเส้นทางต่อของสายอาชีพ AI ไม่ได้วัดในแบบประเมินนี้",
+        stylePill: "คุณใช้ AI ไปทำอะไร",
+        styleCardHead: "🧭 คุณใช้ AI ไปทำอะไร",
+        styleCardIntro: "ส่วนนี้ไม่มีฝั่งไหนดีกว่า — มันบอกว่าคุณเอา AI ไปใช้กับอะไรมากกว่า ไม่ได้บอกว่าคุณใช้ได้ดีแค่ไหน",
+        styleYouAreHere: "คุณอยู่ตรงนี้",
+        heroAxisSkill: "ทักษะ AI",
+        heroAxisPartnership: "ความร่วมมือ",
         evidenceLine: "งานวิจัยปี 2025 กับผู้ทำงาน 319 คน พบว่า ยิ่งเชื่อมั่นใน AI มาก ยิ่งคิดวิเคราะห์น้อยลง — ส่วนคนที่มั่นใจในความสามารถของตัวเอง กลับคิดวิเคราะห์มากขึ้น",
         evidenceLink: "ดูหลักฐานทั้งหมด →",
         partnershipGroupHead: "ความสัมพันธ์ของคุณกับ AI — 3 กลุ่ม",
@@ -341,6 +348,13 @@
         fieldPill: "A situation in your field",
         fieldCheckHead: "📌 Situations in your field of study",
         fieldCheckScoreLabel: "Field scenario score",
+        profileScopeNote: "This assessment measures the first 3 of the framework's 5 levels — levels 4 (training and maintaining models) and 5 (deep specialisation) are the AI-career path beyond it, and are not measured here",
+        stylePill: "What you use AI for",
+        styleCardHead: "🧭 What you use AI for",
+        styleCardIntro: "Neither end of this is better — it says what you point AI at, not how well you use it",
+        styleYouAreHere: "you are here",
+        heroAxisSkill: "AI skill",
+        heroAxisPartnership: "Partnership",
         evidenceLine: "A 2025 study of 319 workers found that more confidence in AI went with less critical thinking — while people confident in their own ability thought harder, not less",
         evidenceLink: "See the evidence →",
         partnershipGroupHead: "Your partnership with AI — 3 groups",
@@ -1055,6 +1069,99 @@
       artdes: {
         high: {th: "งานยังเป็นของคุณ และคุณบอกได้ว่า AI ช่วยตรงไหน ซึ่งเป็นสิ่งที่ทำให้พอร์ตของคุณเชื่อถือได้", en: "The work is still yours and you can say where AI helped — that is what keeps a portfolio credible"},
         low: {th: "ถ้าพอร์ตสวยกว่าฝีมือจริง วันที่ต้องทำสดจะเป็นวันที่ลำบาก ลองกลับไปฝึกพื้นฐานสม่ำเสมอ และแยกให้ชัดว่าชิ้นไหนเป็นฝีมือคุณ", en: "If the portfolio outshines the hand, the day you have to work live will be a hard one. Go back to the fundamentals, and keep it clear which pieces are yours"}
+      }
+    },
+    /* แกนสไตล์: ใช้ AI ไปทำอะไร — ชั้นบรรยายล้วน
+       คิดคะแนนแยกเหมือน fieldItems ไม่แตะ placement ไม่แตะ quadrant ไม่แตะ composite
+       สองขั้วไม่มีดีกว่าแย่กว่า ข้อฝั่ง task คิดกลับขั้ว ข้อฝั่ง idea คิดตรง
+       สมดุล 3 ข้อต่อขั้ว คนที่ตอบเห็นด้วยหมดทุกข้อจึงได้ราว 50 ไม่เอียงแบบปลอม ๆ */
+    styleAxis: {
+      name: {th: "ใช้ AI ไปทำอะไร", en: "What you use AI for"},
+      short: {th: "ใช้ไปทำอะไร", en: "Used for"},
+      poles: {
+        low: {th: "เน้นทำให้เสร็จ", en: "Getting things done"},
+        high: {th: "เน้นหาไอเดีย", en: "Finding ideas"}
+      },
+      /* เส้นแบ่งชั่วคราว ตั้งจากการคิด ไม่ใช่จากข้อมูล — เก็บจริงราว 200 คนแล้ว
+         ตั้งใหม่ครั้งเดียวจากจุดแบ่งสามส่วน แล้วล็อก ดูบันทึกการตัดสินใจใน Notion */
+      cut: {low: 40, high: 60},
+      bands: [
+        {key: "task",  label: {th: "สายลงมือ", en: "Task-led"}},
+        {key: "mixed", label: {th: "สายผสม", en: "Mixed"}},
+        {key: "idea",  label: {th: "สายไอเดีย", en: "Idea-led"}}
+      ],
+      items: [
+        {pole: "task",
+         th: "เวลาเปิด AI ส่วนใหญ่ฉันมีงานที่ต้องทำให้เสร็จอยู่ในมือแล้ว เช่น ร่างเอกสาร แก้โค้ด หรือหาคำตอบของโจทย์ตรงหน้า",
+         en: "When I open AI I usually already have something to finish — a draft, a bug, a question in front of me",
+         ends: {low: {th: "ส่วนใหญ่เปิดตอนที่ยังไม่มีงานค้างอยู่", en: "Usually opened with nothing due"},
+                high: {th: "แทบทุกครั้งที่เปิด คือมีงานรออยู่แล้ว", en: "Almost always opened with work waiting"}}},
+        {pole: "task",
+         th: "ฉันวัดว่าการใช้ AI ครั้งนั้นคุ้มหรือไม่ จากการที่งานตรงหน้าเสร็จเร็วขึ้นแค่ไหน",
+         en: "I judge whether a session with AI was worth it by how much faster the work got finished",
+         ends: {low: {th: "คุ้มเมื่อได้มุมที่ไม่เคยคิดมาก่อน", en: "Worth it when I get an angle I had not considered"},
+                high: {th: "คุ้มเมื่อประหยัดเวลาไปได้จริง", en: "Worth it when it actually saved time"}}},
+        {pole: "task",
+         th: "งานที่ฉันใช้ AI บ่อยที่สุด คืองานที่มีรูปแบบชัดเจนอยู่แล้ว และต้องการแค่ให้เสร็จเร็วและถูกต้อง",
+         en: "The work I use AI for most has a clear shape already and just needs to be done quickly and correctly",
+         ends: {low: {th: "ใช้กับงานที่ยังไม่รู้ว่าคำตอบหน้าตาเป็นยังไง", en: "Used on work with no known shape of answer"},
+                high: {th: "ใช้กับสรุป แปล จัดฟอร์แมต แก้บั๊กที่รู้สาเหตุแล้ว", en: "Used to summarise, translate, format, fix a known bug"}}},
+        {pole: "idea",
+         th: "ฉันเคยเปิด AI ทั้งที่ยังไม่มีงานต้องส่ง แค่อยากลองคิดเรื่องใดเรื่องหนึ่งให้กว้างขึ้น",
+         en: "I have opened AI with nothing due, just to think something through more widely",
+         ends: {low: {th: "เปิดเฉพาะตอนที่มีเดดไลน์เท่านั้น", en: "Only opened when there is a deadline"},
+                high: {th: "เคยนั่งเถียงกับ AI เรื่องที่สงสัยตอนดึก", en: "Have argued with it late at night over a stray question"}}},
+        {pole: "idea",
+         th: "ฉันมักขอให้ AI เสนอหลายทางเลือกหรือมุมที่ต่างออกไป ก่อนจะเลือกว่าจะเอาทางไหน",
+         en: "I usually ask for several options or different angles before picking one",
+         ends: {low: {th: "ขอคำตอบที่ดีที่สุดมาเลย ไม่ต้องมีตัวเลือก", en: "Ask for the single best answer, no options"},
+                high: {th: "ขอมาห้าแนวที่ต่างกันก่อน แล้วค่อยเลือกเอง", en: "Ask for five different takes, then choose"}}},
+        {pole: "idea",
+         th: "บทสนทนากับ AI ที่ฉันพอใจที่สุด มักจบด้วยไอเดียที่ฉันไม่ได้คิดไว้ก่อน มากกว่าจบด้วยงานที่เสร็จ",
+         en: "My most satisfying conversations with AI end with an idea I had not planned, more than with finished work",
+         ends: {low: {th: "พอใจเมื่อได้ไฟล์ที่ส่งได้ออกมา", en: "Satisfied when a file is ready to hand in"},
+                high: {th: "พอใจเมื่อเปลี่ยนความคิดเรื่องที่กำลังจะทำ", en: "Satisfied when it changed my mind about what to make"}}}
+      ],
+      /* 12 ช่อง = ควอดแรนต์ x สไตล์ · ชื่อที่แสดงคือชื่อประสม ฉายาเป็นบรรทัดรอง
+         สองช่องที่ฉายาจะซ้ำกับชื่อควอดแรนต์เอง (coach_mixed, director_mixed) ไม่มีฉายา
+         คำบรรยายเป็นคำบรรยายล้วน ไม่มีก้าวต่อไป — ก้าวต่อไปยังมาจากควอดแรนต์ */
+      cells: {
+        novice_task: {en: "The Starter", nick: {th: "ผู้เริ่มต้นสายงานจริง", en: "The Starter"},
+          text: {th: "คุณเริ่มจากของจริง คืองานที่ต้องส่ง ไม่ใช่การลองเล่น นั่นเป็นจุดเริ่มที่ดีกว่าที่คิด เพราะคุณจะรู้เร็วว่าอะไรใช้ได้จริง สิ่งที่ยังขาดไม่ใช่ความตั้งใจ แต่เป็นจำนวนวิธีที่คุณใช้เป็น — ตอนนี้น่าจะยังอยู่ไม่กี่แบบ",
+                 en: "You started with real work — things with a deadline, not experiments. That is a better place to begin than it sounds, because you find out quickly what actually holds up. What is missing is not effort but range: right now you probably use AI in only a few ways."}},
+        novice_mixed: {en: "The Newcomer", nick: {th: "นักสำรวจมือใหม่", en: "The Newcomer"},
+          text: {th: "คุณใช้ทั้งกับงานจริงและลองเล่นดูบ้าง ยังไม่ติดเป็นนิสัยไปทางไหน ซึ่งเป็นจุดตั้งต้นที่ยืดหยุ่นที่สุดในสิบสองแบบ คุณยังเลือกได้ว่าจะโตไปทางไหน ก่อนที่ความเคยชินจะเลือกให้",
+                 en: "You use it for real work and for play, without having settled into either. That is the most open starting point of the twelve: you can still choose which way to grow, before habit chooses for you."}},
+        novice_idea: {en: "The Curious", nick: {th: "นักลองของ", en: "The Curious"},
+          text: {th: "ความอยากรู้ของคุณมาก่อนทักษะ ซึ่งหายากกว่าที่คิด คนส่วนใหญ่เปิด AI เพราะมีงานค้าง ไม่ใช่เพราะอยากรู้ สิ่งที่ยังขาดคือการแปลงบทสนทนาที่สนุกให้กลายเป็นวิธีที่หยิบมาใช้ซ้ำได้",
+                 en: "Your curiosity runs ahead of your skill, which is rarer than it sounds — most people open AI because something is due, not because they want to find out. What is missing is turning those good conversations into something you can repeat on purpose."}},
+        coach_task: {en: "The Careful Hand", nick: {th: "ช่างฝีมือรอบคอบ", en: "The Careful Hand"},
+          text: {th: "คุณใช้กับงานจริงและตรวจทุกครั้ง ความระมัดระวังแบบนี้คือสิ่งที่สอนกันยากที่สุด และคุณมีอยู่แล้ว เพดานของคุณตอนนี้จึงไม่ได้อยู่ที่วิจารณญาณ แต่อยู่ที่จำนวนงานที่คุณรู้ว่าจะเอา AI มาช่วยได้",
+                 en: "You use it on real work and you check it every time. That care is the hardest part to teach, and you already have it. Your ceiling is not judgment — it is how many kinds of work you think to bring it to."}},
+        coach_mixed: {en: "The Questioner",
+          text: {th: "คุณถามเก่งทั้งตอนทำงานและตอนคิดเล่น และไม่เชื่ออะไรง่าย ๆ ที่เหลือคือความคล่องมือ ซึ่งมาจากการใช้บ่อยขึ้นอย่างเดียว ไม่มีทางลัดอื่นสำหรับข้อนี้",
+                 en: "You ask good questions whether you are working or just thinking, and you do not take answers on trust. What is left is fluency, and that comes only from using it more often. There is no shortcut for that one."}},
+        coach_idea: {en: "The Skeptic", nick: {th: "นักคิดช่างสงสัย", en: "The Skeptic"},
+          text: {th: "คุณใช้ AI คิดเรื่องยากได้ดี และยังเถียงกับมันอยู่ ซึ่งเป็นวิธีใช้ที่ปลอดภัยที่สุดแบบหนึ่ง ข้อที่ต้องระวังคือความคิดดี ๆ อาจค้างอยู่ในแชท ไม่ได้ออกมาเป็นงานที่ส่งได้จริง",
+                 en: "You think through hard things with it and you still argue back, which is one of the safest ways to use it. The risk is that good thinking stays in the chat and never becomes work you can hand in."}},
+        autopilot_task: {en: "The Shortcut Taker", nick: {th: "ผู้ใช้ทางลัด", en: "The Shortcut Taker"},
+          text: {th: "คุณทำงานเสร็จเร็วมาก และความเร็วนั่นเองคือสิ่งที่ต้องระวัง เพราะงานที่เสร็จเร็วที่สุดคืองานที่ไม่มีจังหวะให้ตรวจเลย ลองเลือกสักงานต่อสัปดาห์ที่คุณยอมให้ช้าลงเพื่อตรวจ",
+                 en: "You finish fast, and the speed itself is what to watch: the work that finishes fastest is the work with no moment left for checking. Pick one piece a week that you let run slower so you can check it."}},
+        autopilot_mixed: {en: "The Fluent User", nick: {th: "ผู้ใช้คล่องมือ", en: "The Fluent User"},
+          text: {th: "คุณใช้ได้คล่องทั้งกับงานและกับความคิด ซึ่งคนส่วนใหญ่ยังไปไม่ถึง สิ่งที่ยังไม่เป็นนิสัยคือการหยุดถามว่าอันนี้จริงหรือเปล่า — ความคล่องนั่นแหละที่ทำให้ขั้นตอนนี้ถูกข้ามไปโดยไม่รู้ตัว",
+                 en: "You are fluent both at getting things done and at thinking out loud, which most people never reach. What has not become a habit is stopping to ask whether it is true — fluency is exactly what makes that step easy to skip."}},
+        autopilot_idea: {en: "The Fast Ideator", nick: {th: "นักไอเดียความเร็วสูง", en: "The Fast Ideator"},
+          text: {th: "ไอเดียของคุณมาเร็วและมาเยอะ ซึ่งเป็นข้อได้เปรียบจริง ๆ ข้อเสียคือไอเดียที่ยังไม่ได้ตรวจก็คือไอเดียที่ยังเอาไปใช้ไม่ได้ และยิ่งมาเร็ว ก็ยิ่งไม่ทันได้แยกว่าอันไหนเป็นของคุณ",
+                 en: "Ideas come fast and in volume, and that is a real advantage. The catch is that an unchecked idea is one you cannot use yet — and the faster they arrive, the harder it gets to tell which ones were yours."}},
+        director_task: {en: "The Precision Operator", nick: {th: "ผู้คุมความแม่นยำ", en: "The Precision Operator"},
+          text: {th: "คุณใช้คล่องและตรวจแน่น กับงานที่มีรูปแบบชัดเจน ผลที่ได้จึงเชื่อถือได้เกือบทุกครั้ง สิ่งที่ยังไม่ได้ลองคืองานที่ไม่มีคำตอบตายตัว ซึ่งเป็นที่ที่ AI ช่วยได้ต่างไปจากที่คุณเคยเห็น",
+                 en: "You are fluent and you check carefully, on work that has a clear shape — so what you produce holds up almost every time. What you have not tried is work with no settled answer, where it helps in a different way than you have seen."}},
+        director_mixed: {en: "The Director",
+          text: {th: "คุณใช้ได้ทั้งสองทาง และที่สำคัญกว่าคือคุณรู้ว่างานแบบไหนควรใช้ทางไหน นี่คือจุดที่คนอื่นอยากไปถึง สิ่งที่ทำได้ต่อคือสอนคนรอบตัว เพราะสิ่งที่คุณทำโดยอัตโนมัติ คนอื่นยังต้องนั่งคิดอยู่",
+                 en: "You work both ways, and more importantly you know which one a task calls for. This is where other people are trying to get to. The next thing worth doing is teaching it — what you do without thinking, others are still working out."}},
+        director_idea: {en: "The Frontier Explorer", nick: {th: "นักสำรวจแนวหน้า", en: "The Frontier Explorer"},
+          text: {th: "คุณใช้ AI กับคำถามที่ยังไม่มีใครตอบไว้ให้ และยังตรวจสอบอยู่ตลอด ซึ่งเป็นการใช้ที่คุ้มที่สุดเท่าที่เครื่องมือนี้ให้ได้ ข้อที่ต้องเฝ้าคือความมั่นใจของตัวเอง — ยิ่งไปไกล คนที่จะทักท้วงคุณได้ก็ยิ่งน้อยลง",
+                 en: "You take on questions nobody has answered yet, and you keep checking as you go — the most valuable thing this tool can do. The one thing to watch is your own confidence: the further out you go, the fewer people are left who can tell you that you are wrong."}}
       }
     },
     disciplineAdvice: {

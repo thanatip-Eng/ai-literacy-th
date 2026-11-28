@@ -170,3 +170,49 @@ test('quadrantPlacement respects custom cuts', () => {
   assert.equal(core.quadrantPlacement(1, 50, {skillCut: 1, partnershipCut: 50}), 'director');
   assert.equal(core.quadrantPlacement(1, 49, {skillCut: 1, partnershipCut: 50}), 'autopilot');
 });
+
+test('styleScore inverts the task pole so high always means the idea end', () => {
+  const items = content.styleAxis.items;
+  // agreeing with every statement must land in the middle, not at either pole —
+  // that is the whole point of balancing three items per side
+  assert.equal(core.styleScore(items, [4, 4, 4, 4, 4, 4]), 50);
+  assert.equal(core.styleScore(items, [0, 0, 0, 0, 0, 0]), 50);
+  assert.equal(core.styleScore(items, [2, 2, 2, 2, 2, 2]), 50);
+  // all-in on task, all-out on idea → the task end
+  assert.equal(core.styleScore(items, [4, 4, 4, 0, 0, 0]), 0);
+  assert.equal(core.styleScore(items, [0, 0, 0, 4, 4, 4]), 100);
+});
+
+test('styleScore skips unanswered items instead of scoring them zero', () => {
+  const items = content.styleAxis.items;
+  assert.equal(core.styleScore(items, [null, null, null, 4, 4, 4]), 100);
+  assert.equal(core.styleScore(items, [0, undefined, undefined, undefined, undefined, undefined]), 100);
+  assert.equal(core.styleScore(items, [null, null, null, null, null, null]), null);
+  assert.equal(core.styleScore([], [1, 2, 3]), null);
+  assert.equal(core.styleScore(undefined, []), null);
+});
+
+test('styleBand reads the three bands off the content cuts, boundaries included', () => {
+  const cut = content.styleAxis.cut;
+  assert.equal(core.styleBand(0, cut), 'task');
+  assert.equal(core.styleBand(cut.low, cut), 'task');
+  assert.equal(core.styleBand(cut.low + 1, cut), 'mixed');
+  assert.equal(core.styleBand(50, cut), 'mixed');
+  assert.equal(core.styleBand(cut.high - 1, cut), 'mixed');
+  assert.equal(core.styleBand(cut.high, cut), 'idea');
+  assert.equal(core.styleBand(100, cut), 'idea');
+  assert.equal(core.styleBand(null, cut), null);
+});
+
+test('every quadrant and band pair resolves to a cell that exists', () => {
+  const quadrants = Object.keys(content.partnership.quadrants);
+  const bands = content.styleAxis.bands.map(b => b.key);
+  for (const quadrant of quadrants) {
+    for (const band of bands) {
+      const key = core.styleCellKey(quadrant, band);
+      assert.ok(content.styleAxis.cells[key], `no cell for ${key}`);
+    }
+  }
+  assert.equal(core.styleCellKey(null, 'task'), null);
+  assert.equal(core.styleCellKey('novice', null), null);
+});

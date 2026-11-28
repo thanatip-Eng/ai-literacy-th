@@ -117,6 +117,41 @@
     return 'novice';
   }
 
+  // Style axis ("what you use AI for"). Bipolar: neither end is better, so this
+  // never feeds placement, the quadrant or the composite. Task-pole items are
+  // inverted so a high score always means the idea end; 50 means balanced.
+  // Unanswered items are skipped, like the field block, so a partial run still
+  // reads rather than silently scoring 0.
+  function styleScore(items, answers, maxScore = 4) {
+    if (!Array.isArray(items) || !items.length) return null;
+    const given = items
+      .map((item, i) => {
+        const v = answers ? answers[i] : null;
+        if (v === null || v === undefined) return null;
+        return item.pole === 'task' ? maxScore - v : v;
+      })
+      .filter(v => v !== null);
+    if (!given.length) return null;
+    const mean = given.reduce((sum, v) => sum + v, 0) / given.length;
+    return Math.round((mean / maxScore) * 100);
+  }
+
+  // The two cuts are provisional and live in content (styleAxis.cut), to be
+  // retuned once from real responses; callers pass them in.
+  function styleBand(score, cut = {}) {
+    if (score === null || score === undefined) return null;
+    const low = cut.low != null ? cut.low : 40;
+    const high = cut.high != null ? cut.high : 60;
+    if (score <= low) return 'task';
+    if (score >= high) return 'idea';
+    return 'mixed';
+  }
+
+  function styleCellKey(quadrant, band) {
+    if (!quadrant || !band) return null;
+    return quadrant + '_' + band;
+  }
+
   return {
     buildQuestionList,
     levelPercentages,
@@ -126,6 +161,9 @@
     buildPartnershipQuestionList,
     partnershipSubtraitScores,
     partnershipComposite,
-    quadrantPlacement
+    quadrantPlacement,
+    styleScore,
+    styleBand,
+    styleCellKey
   };
 });
