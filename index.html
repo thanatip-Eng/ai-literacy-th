@@ -2856,6 +2856,20 @@ function renderResult(pcts, placement, THRESH, partnership){
 /* The style card. The meter is built here rather than in the markup so the two
    cut values exist in exactly one place (content → styleAxis.cut): change them
    once the real distribution is in, and the band widths follow. */
+/* There are twelve cell portraits and four quadrant ones. The cell portrait is
+   what a person actually got, so the hero and the downloaded card use it; the
+   quadrant map keeps the four, because that map is about quadrants. The four
+   stay as the fallback for a cell whose file is missing.
+   They are JPEG on purpose: the twelve are opaque square illustrations with no
+   alpha to preserve, and PNG would cost roughly ten times the bytes. Both
+   places that draw them already clip to a circle. */
+function quadrantAvatarSrc(quadrantKey, bandKey){
+  if(!quadrantKey) return null;
+  return bandKey
+    ? `assets/quadrant-${quadrantKey}-${bandKey}.jpg`
+    : `assets/quadrant-${quadrantKey}.png`;
+}
+
 function renderStyleCard(quadrantKey){
   const box = document.getElementById('rStyle');
   if(!box) return;
@@ -3251,15 +3265,21 @@ function renderHero(partnership, placement){
   const dark = shade(q.color, -22);
   hero.style.background = `linear-gradient(160deg, ${q.color}, ${dark})`;
   hero.style.boxShadow = `0 24px 50px -26px ${dark}`;
+  const band = styleBandKey();
+  const bandLabel = styleBandLabel(band);
+  const cell = styleCell(partnership.quadrant);
   const avatar = document.getElementById('rQuadrantHeroAvatar');
-  if(avatar) avatar.src = `assets/quadrant-${partnership.quadrant}.png`;
+  if(avatar){
+    // a missing cell portrait has to fall back to the quadrant one, not to a
+    // broken image — the hero is the first thing on the page
+    const fallback = `assets/quadrant-${partnership.quadrant}.png`;
+    avatar.onerror = () => { avatar.onerror = null; avatar.src = fallback; };
+    avatar.src = quadrantAvatarSrc(partnership.quadrant, band) || fallback;
+  }
   /* The headline is the compound name — the quadrant plus the style band —
      because the two together are what the person actually is; the nickname and
      the English name sit under it. With no style answers (a demo profile) it
      falls back to the quadrant alone, in both languages as before. */
-  const band = styleBandKey();
-  const bandLabel = styleBandLabel(band);
-  const cell = styleCell(partnership.quadrant);
   const nameEl = document.getElementById('rQuadrantHeroName');
   const nickEl = document.getElementById('rQuadrantHeroNick');
   if(bandLabel){
@@ -3754,8 +3774,16 @@ async function generateResultImage(lang){
 
   let avatarImg = null;
   if(quadKey){
-    try { avatarImg = await loadImage(`assets/quadrant-${quadKey}.png`); }
-    catch(_){ avatarImg = null; }
+    // cell portrait first, quadrant portrait if that file is not there
+    const candidates = [
+      quadrantAvatarSrc(quadKey, styleBandKey()),
+      `assets/quadrant-${quadKey}.png`
+    ];
+    for(const src of candidates){
+      if(!src) continue;
+      try { avatarImg = await loadImage(src); break; }
+      catch(_){ avatarImg = null; }
+    }
   }
 
   const canvas = document.createElement('canvas');
