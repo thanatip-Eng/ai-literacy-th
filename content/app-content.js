@@ -263,7 +263,7 @@
         surveyOpenNewTab: "เปิดในแท็บใหม่ ↗",
         feedbackModalGo: "ทำแบบประเมินความพึงพอใจ →",
         feedbackModalLater: "ขอดูผลก่อน",
-        partnershipBalancedTpl: "โปรไฟล์ของคุณสมดุลทุกด้าน — ทุกด้านได้ {p}% เท่ากัน รักษาสมดุลนี้ไว้แล้วยกระดับทุกด้านไปพร้อมกัน"
+        partnershipBalancedTpl: "โปรไฟล์ของคุณสมดุลทุกด้าน — ทุกด้านอยู่ระดับ {p} เท่ากัน รักษาสมดุลนี้ไว้แล้วยกระดับทุกด้านไปพร้อมกัน"
       },
       en: {
         documentTitle: "AI Literacy & Partnership Profile — Self-Assessment",
@@ -523,7 +523,7 @@
         surveyOpenNewTab: "Open in new tab ↗",
         feedbackModalGo: "Take the survey →",
         feedbackModalLater: "Let me see my results first",
-        partnershipBalancedTpl: "Your profile is balanced — all 6 dimensions scored {p}%. Keep the balance and grow them together"
+        partnershipBalancedTpl: "Your profile is balanced — all 9 dimensions came out {p}. Keep the balance and grow them together"
       }
     },
     levels: [
@@ -1359,6 +1359,20 @@
       desc: {th: "วิธีที่คุณทำงานกับ AI — ตรวจสอบ ตั้งคำถาม ใช้ทักษะมนุษย์ของคุณเป็นแกน และนำ AI ไม่ใช่ตามมัน", en: "How you work with AI — verifying, questioning, leading with human skills, and steering AI rather than following it"},
       color: "#B5642A",
       threshold: 60,
+    /* A sub-dimension is two items, so its score can only land on nine values
+       (0 13 25 38 50 63 75 88 100). Printing a percent next to it claims a
+       precision the instrument does not have, and 0% on a two-item scale reads
+       as a verdict rather than a reading. The result page shows the step and
+       the word instead; the raw number still goes to the sheet.
+       The cuts split the nine values into three even groups of three. */
+    subtraitBands: {
+      cut: {low: 33, high: 67},
+      labels: [
+        {key: "low",  th: "น้อย",     en: "Low"},
+        {key: "mid",  th: "ปานกลาง", en: "Medium"},
+        {key: "high", th: "มาก",      en: "High"}
+      ]
+    },
       subtraits: [
         {
           key: "verify",

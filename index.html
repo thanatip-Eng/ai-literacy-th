@@ -247,6 +247,14 @@
   }
   .twelve-detail-en{font-size:.8rem;color:var(--muted);margin-top:1px}
   .twelve-detail p{margin:8px 0 0;line-height:1.65}
+  /* Nine steps drawn as eight gaps, so the reader can see how coarse this
+     measure really is instead of reading a continuous bar as a precise one. */
+  .stepbar{display:flex;gap:3px;width:100%;height:10px;margin-bottom:2px}
+  .stepbar .sb-seg{
+    flex:1 1 0;height:100%;border-radius:3px;background:var(--line);min-width:0
+  }
+  .stepbar .sb-seg.on{background:var(--warn)}
+  .wa-row .stepbar{grid-column:1 / -1}
   .field-check{border-left:4px solid var(--teal)}
   /* The style card. Its own hue, and a meter with no figure on it: the pin
      says where between two described ways of working the person sits. */
@@ -2993,6 +3001,34 @@ function renderStyleCard(quadrantKey){
   box.hidden = false;
 }
 
+/* A sub-dimension is two items, so it can only land on nine values and a
+   percent next to it overstates what was measured — 0% especially, which reads
+   as a verdict on a person rather than the lowest of nine steps. Wherever one
+   of the nine is shown on its own it gets the step and the word instead. The
+   composite and the three groups keep their percentage: eighteen and six items
+   have the resolution to earn one. Nothing here touches what is stored. */
+function subtraitBandLabel(pct, lang){
+  const bands = PARTNERSHIP && PARTNERSHIP.subtraitBands;
+  if(!bands) return '';
+  const key = CORE.subtraitBand(pct, bands.cut);
+  const found = bands.labels.find(l => l.key === key);
+  if(!found) return '';
+  return lang ? found[lang] : tx(found);
+}
+const SUBTRAIT_STEPS = 8;
+function buildStepBar(pct, color){
+  const bar = document.createElement('div');
+  bar.className = 'stepbar';
+  const filled = CORE.subtraitStep(pct, SUBTRAIT_STEPS);
+  for(let i = 0; i < SUBTRAIT_STEPS; i++){
+    const seg = document.createElement('span');
+    seg.className = 'sb-seg' + (i < filled ? ' on' : '');
+    if(i < filled && color) seg.style.background = color;
+    bar.appendChild(seg);
+  }
+  return bar;
+}
+
 const WITHOUT_AI_KEYS = ['self_reliance', 'effort', 'self_trust'];
 function renderWithoutAI(partnership){
   const box = document.getElementById('rWithoutAI');
@@ -3013,14 +3049,9 @@ function renderWithoutAI(partnership){
     name.textContent = tx(entry.sub.name);
     const pct = document.createElement('span'); pct.className = 'wa-pct';
     pct.style.color = PARTNERSHIP.color;
-    pct.textContent = `${entry.pct}%`;
-    const bar = document.createElement('div'); bar.className = 'wa-bar';
-    const fill = document.createElement('div'); fill.className = 'wa-fill';
-    fill.style.background = `linear-gradient(90deg,${PARTNERSHIP.color},${shade(PARTNERSHIP.color,25)})`;
-    bar.appendChild(fill);
-    row.append(name, pct, bar);
+    pct.textContent = subtraitBandLabel(entry.pct);
+    row.append(name, pct, buildStepBar(entry.pct, PARTNERSHIP.color));
     rows.appendChild(row);
-    setTimeout(()=>fill.style.width = entry.pct + '%', 240 + i*140);
   });
 
   const mean = Math.round(picked.reduce((sum, e) => sum + e.pct, 0) / picked.length);
@@ -3193,7 +3224,7 @@ function fallbackCopy(text, done){
 /* Nine bars is a wall. The detail is still here, but what reads first is the
    three groups the dimensions belong to — and the three that already have
    their own card above are not repeated down here. */
-function drawBar(container, label, secondary, pct, delay){
+function drawBar(container, label, secondary, pct, delay, asBand){
   const row = document.createElement('div'); row.className = 'prow';
   const top = document.createElement('div'); top.className = 'ptop';
   const name = document.createElement('span'); name.className = 'pname';
@@ -3205,8 +3236,15 @@ function drawBar(container, label, secondary, pct, delay){
   }
   const value = document.createElement('span'); value.className = 'ppct';
   value.style.color = PARTNERSHIP.color;
-  value.textContent = `${pct}%`;
+  // asBand: a single two-item dimension, which gets the word and the nine
+  // steps. The three groups average six items, so they keep their percentage.
+  value.textContent = asBand ? subtraitBandLabel(pct) : `${pct}%`;
   top.append(name, value);
+  if(asBand){
+    row.append(top, buildStepBar(pct, PARTNERSHIP.color));
+    container.appendChild(row);
+    return;
+  }
   const bar = document.createElement('div'); bar.className = 'pbar';
   const fill = document.createElement('div'); fill.className = 'pfill';
   fill.style.background = `linear-gradient(90deg,${PARTNERSHIP.color},${shade(PARTNERSHIP.color,25)})`;
@@ -3246,7 +3284,7 @@ function renderPartnership(partnership, placement, pcts){
   PARTNERSHIP.subtraits.forEach((sub, i) => {
     if(WITHOUT_AI_KEYS.includes(sub.key)) return;
     drawBar(bars, tx(sub.name), currentLang === 'th' ? sub.name.en : sub.name.th,
-      partnership.subtraitScores[i] || 0, 120 + i*90);
+      partnership.subtraitScores[i] || 0, 120 + i*90, true);
   });
 
   renderPartnershipHighlights(partnership);
@@ -3280,7 +3318,7 @@ function renderPartnershipHighlights(partnership){
     gapRow.hidden = true;
     document.getElementById('rPHVarianceNote').hidden = true;
     balancedEl.hidden = false;
-    balancedEl.textContent = t('partnershipBalancedTpl').replace('{p}', scores[0]);
+    balancedEl.textContent = t('partnershipBalancedTpl').replace('{p}', subtraitBandLabel(scores[0]));
     return;
   }
   wrap.hidden = false;
@@ -3289,9 +3327,9 @@ function renderPartnershipHighlights(partnership){
   balancedEl.hidden = true;
   const subs = PARTNERSHIP.subtraits;
   document.getElementById('rPHStrongName').textContent = tx(subs[maxIdx].name);
-  document.getElementById('rPHStrongPct').textContent = `${scores[maxIdx]}%`;
+  document.getElementById('rPHStrongPct').textContent = subtraitBandLabel(scores[maxIdx]);
   document.getElementById('rPHGapName').textContent = tx(subs[minIdx].name);
-  document.getElementById('rPHGapPct').textContent = `${scores[minIdx]}%`;
+  document.getElementById('rPHGapPct').textContent = subtraitBandLabel(scores[minIdx]);
   const variance = scores[maxIdx] - scores[minIdx];
   const noteEl = document.getElementById('rPHVarianceNote');
   if(variance > 40){
@@ -3603,13 +3641,13 @@ function copyResult(){
       let maxI = 0, minI = 0;
       scores.forEach((s, i) => { if(s > scores[maxI]) maxI = i; if(s < scores[minI]) minI = i; });
       if(maxI !== minI){
-        lines.push(`  · ${t('partnershipStrengthLabel')}: ${tx(PARTNERSHIP.subtraits[maxI].name)} ${scores[maxI]}%`);
-        lines.push(`  · ${t('partnershipGapLabel')}: ${tx(PARTNERSHIP.subtraits[minI].name)} ${scores[minI]}%`);
+        lines.push(`  · ${t('partnershipStrengthLabel')}: ${tx(PARTNERSHIP.subtraits[maxI].name)} ${subtraitBandLabel(scores[maxI])}`);
+        lines.push(`  · ${t('partnershipGapLabel')}: ${tx(PARTNERSHIP.subtraits[minI].name)} ${subtraitBandLabel(scores[minI])}`);
         if(scores[maxI] - scores[minI] > 40){
           lines.push(`    (${t('partnershipVarianceHigh')})`);
         }
       } else {
-        lines.push(`  · ${t('partnershipBalancedTpl').replace('{p}', scores[0])}`);
+        lines.push(`  · ${t('partnershipBalancedTpl').replace('{p}', subtraitBandLabel(scores[0]))}`);
       }
     }
     const q = PARTNERSHIP.quadrants[partnership.quadrant];
@@ -4070,8 +4108,8 @@ async function generateResultImage(lang){
     ctx.fillStyle = TEXT;
     ctx.font = '600 26px "IBM Plex Sans Thai", "IBM Plex Sans", sans-serif';
     const line1 = (maxIdx === minIdx && scores.length)
-      ? L18.partnershipBalancedTpl.replace('{p}', scores[0])
-      : `${L18.partnershipStrengthLabel}: ${traitName(maxIdx)} ${scores[maxIdx]}% · ${L18.partnershipGapLabel}: ${traitName(minIdx)} ${scores[minIdx]}%`;
+      ? L18.partnershipBalancedTpl.replace('{p}', subtraitBandLabel(scores[0], lang))
+      : `${L18.partnershipStrengthLabel}: ${traitName(maxIdx)} ${subtraitBandLabel(scores[maxIdx], lang)} · ${L18.partnershipGapLabel}: ${traitName(minIdx)} ${subtraitBandLabel(scores[minIdx], lang)}`;
     const line1Lines = wrapToLines(ctx, line1, IMG_W - PAD*2, 2);
     line1Lines.forEach((ln, i) => ctx.fillText(ln, IMG_W/2, 606 + i*34));
 

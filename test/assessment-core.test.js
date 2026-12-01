@@ -216,3 +216,32 @@ test('every quadrant and band pair resolves to a cell that exists', () => {
   assert.equal(core.styleCellKey(null, 'task'), null);
   assert.equal(core.styleCellKey('novice', null), null);
 });
+
+test('subtraitStep maps a two-item score onto its nine steps', () => {
+  // the only nine values a two-item dimension can produce
+  const values = [0, 13, 25, 38, 50, 63, 75, 88, 100];
+  assert.deepEqual(values.map(v => core.subtraitStep(v)), [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.equal(core.subtraitStep(null), null);
+  assert.equal(core.subtraitStep(140), 8, 'clamps rather than overflowing the bar');
+  assert.equal(core.subtraitStep(-5), 0);
+});
+
+test('subtraitBand splits the nine steps into three even groups', () => {
+  const cut = content.partnership.subtraitBands.cut;
+  const band = v => core.subtraitBand(v, cut);
+  assert.deepEqual([0, 13, 25].map(band), ['low', 'low', 'low']);
+  assert.deepEqual([38, 50, 63].map(band), ['mid', 'mid', 'mid']);
+  assert.deepEqual([75, 88, 100].map(band), ['high', 'high', 'high']);
+  assert.equal(band(null), null);
+});
+
+test('the band labels cover every band key, in both languages', () => {
+  const bands = content.partnership.subtraitBands;
+  assert.deepEqual(bands.labels.map(l => l.key), ['low', 'mid', 'high']);
+  for (const l of bands.labels) {
+    for (const lang of ['th', 'en']) {
+      assert.ok(l[lang] && l[lang].trim(), `band ${l.key}.${lang}`);
+    }
+  }
+  assert.ok(bands.cut.low < bands.cut.high, 'the low cut has to sit below the high one');
+});

@@ -147,6 +147,24 @@
     return 'mixed';
   }
 
+  // A two-item sub-dimension lands on one of nine values. These two turn that
+  // into something honest to show: which of the nine steps, and which third of
+  // the range it falls in. The raw percentage is still what gets stored.
+  function subtraitStep(pct, steps = 8) {
+    if (pct === null || pct === undefined) return null;
+    const clamped = Math.min(100, Math.max(0, pct));
+    return Math.round((clamped / 100) * steps);
+  }
+
+  function subtraitBand(pct, cut = {}) {
+    if (pct === null || pct === undefined) return null;
+    const low = cut.low != null ? cut.low : 33;
+    const high = cut.high != null ? cut.high : 67;
+    if (pct <= low) return 'low';
+    if (pct >= high) return 'high';
+    return 'mid';
+  }
+
   function styleCellKey(quadrant, band) {
     if (!quadrant || !band) return null;
     return quadrant + '_' + band;
@@ -164,6 +182,8 @@
     quadrantPlacement,
     styleScore,
     styleBand,
-    styleCellKey
+    styleCellKey,
+    subtraitStep,
+    subtraitBand
   };
 });
