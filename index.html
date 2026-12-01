@@ -279,13 +279,6 @@
     font-weight:600;color:var(--muted)
   }
   .style-seg-label.on{color:#6E4356;font-weight:700}
-  .style-cell-name{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin-top:4px
-  }
-  .style-cell-main{
-    font-family:"Chakra Petch",sans-serif;font-size:1.06rem;font-weight:700;color:var(--ink)
-  }
-  .style-cell-en{font-size:.82rem;color:var(--muted)}
   .outside-view{border-left:4px solid var(--ink)}
   .ov-rows{display:grid;gap:14px}
   .ov-row p{margin:4px 0 0;line-height:1.6}
@@ -1354,7 +1347,6 @@
       <h4 class="without-ai-head" id="rStyleHead"></h4>
       <p class="without-ai-intro" id="rStyleIntro"></p>
       <div class="style-meter" id="rStyleMeter"></div>
-      <div class="style-cell-name" id="rStyleCellName"></div>
       <p class="without-ai-msg" id="rStyleCellText"></p>
     </div>
 
@@ -2996,21 +2988,6 @@ function renderStyleCard(quadrantKey){
   track.appendChild(pin);
   meter.append(poles, track, labels);
 
-  const nameEl = document.getElementById('rStyleCellName');
-  nameEl.textContent = '';
-  const main = document.createElement('span');
-  main.className = 'style-cell-main';
-  main.textContent = cell && cell.nick
-    ? tx(cell.nick)
-    : [q && tx(q.name), bandLabel && tx(bandLabel)].filter(Boolean).join(' · ');
-  nameEl.appendChild(main);
-  const en = cell && cell.en;
-  if(en){
-    const sub = document.createElement('span');
-    sub.className = 'style-cell-en';
-    sub.textContent = en;
-    nameEl.appendChild(sub);
-  }
   document.getElementById('rStyleCellText').textContent =
     cell && cell.text ? tx(cell.text) : '';
   box.hidden = false;
@@ -3365,9 +3342,17 @@ function renderHero(partnership, placement){
       span.textContent = part;
       nameEl.appendChild(span);
     });
+    /* The nickname lives here and nowhere else on the page. It is the part a
+       person repeats to someone later, so it gets one home, right under the
+       name — the style card below carries the meter and the reading, not the
+       label again. The two cells with no nickname of their own show only the
+       English name, which is the quadrant's own. */
     if(nickEl){
-      const en = `${q.name.en} · ${bandLabel.en}`;
-      nickEl.textContent = cell && cell.nick ? `${tx(cell.nick)} — ${en}` : en;
+      const nickTh = cell && cell.nick ? cell.nick.th : null;
+      const nickEn = (cell && cell.en) || `${q.name.en} · ${bandLabel.en}`;
+      nickEl.textContent = nickTh
+        ? (currentLang === 'th' ? `${nickTh} · ${nickEn}` : `${nickEn} · ${nickTh}`)
+        : nickEn;
       nickEl.hidden = false;
     }
   } else {
