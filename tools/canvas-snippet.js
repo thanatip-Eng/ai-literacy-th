@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Build the Canvas-pasteable version of assignment.html.
+/* Build the Canvas assignment description: the short version.
  *
  * Canvas's rich content editor keeps inline style attributes but throws away
  * <style> blocks, <script>, and anything CSS-only — so ::before circles and a
@@ -84,47 +84,44 @@ function step(n, s, t) {
     `border-radius:12px;padding:13px 15px">${bits.join('')}</td></tr></tbody></table>`;
 }
 
+/* The Canvas description is the short version: the points where the student
+ * has to press something, and nothing else. Detail, screenshots and the
+ * troubleshooting table stay on assignment.html, which this links to — the
+ * same copy file still feeds both, so they cannot drift apart. */
+function briefStep(n, text) {
+  return `<table style="width:100%;border-collapse:collapse;margin:0 0 7px"><tbody><tr>` +
+    `<td style="width:38px;vertical-align:top;padding:0 10px 0 0">` +
+    `<div style="width:28px;height:28px;border-radius:50%;background:${C.teal};color:#fff;` +
+    `text-align:center;line-height:28px;font-weight:700;font-size:.95em">${n}</div></td>` +
+    `<td style="vertical-align:top;padding:4px 0 0 0;line-height:1.6">${rich(text)}</td>` +
+    `</tr></tbody></table>`;
+}
+
 function block(t) {
+  const b = t.brief;
   const out = [];
   out.push(`<div style="color:${C.ink};max-width:780px">`);
-  out.push(`<h2 style="margin:0 0 8px">${esc(t.title)}</h2>`);
-  out.push(`<p style="${P};color:${C.muted}">${esc(t.lead)}</p>`);
+  out.push(`<h2 style="margin:0 0 6px">${esc(b.head)}</h2>`);
+  out.push(`<p style="${P};color:${C.muted}">${esc(b.lead)}</p>`);
 
-  for (const [tag, head, time] of [[t.half1Tag, t.half1Head, t.half1Time],
-                                   [t.half2Tag, t.half2Head, t.half2Time]]) {
-    out.push(`<div style="background:${C.card};border:1px solid ${C.line};border-radius:12px;` +
-      `padding:12px 15px;margin:0 0 8px">` +
-      `<p style="margin:0 0 2px;color:${C.teal};font-weight:700;font-size:.8em;text-transform:uppercase;letter-spacing:.06em">${esc(tag)}</p>` +
-      `<p style="margin:0 0 2px;font-weight:700">${esc(head)}</p>` +
-      `<p style="margin:0;color:${C.muted};font-size:.92em">${esc(time)}</p></div>`);
+  let n = 1;
+  for (const [head, steps] of [[b.part1, b.steps1], [b.part2, b.steps2]]) {
+    out.push(`<p style="margin:18px 0 9px;color:${C.tealDeep};font-weight:700">${esc(head)}</p>`);
+    for (const line of steps) out.push(briefStep(n++, line));
   }
 
   out.push(`<div style="background:${C.amberSoft};border-left:4px solid ${C.amber};` +
-    `border-radius:10px;padding:14px 16px;margin:14px 0 22px">` +
-    `<p style="margin:0 0 7px;font-weight:700;color:${C.warn}">${esc(t.gradeHead)}</p>` +
-    [t.grade1, t.grade2, t.grade3].map(x => `<p style="${P}">${esc(x)}</p>`).join('') +
-    `</div>`);
+    `border-radius:10px;padding:13px 15px;margin:20px 0 14px">` +
+    `<p style="margin:0 0 5px;font-weight:700;color:${C.warn}">${esc(b.gradeHead)}</p>` +
+    `<p style="margin:0;line-height:1.65">${esc(b.grade)}</p></div>`);
 
-  let n = 1;
-  for (const [head, sub, steps] of [[t.phase1Head, t.phase1Sub, t.steps1],
-                                    [t.phase2Head, t.phase2Sub, t.steps2]]) {
-    out.push(`<h3 style="margin:24px 0 2px;color:${C.tealDeep}">${esc(head)}</h3>`);
-    out.push(`<p style="margin:0 0 14px;color:${C.muted};font-size:.95em">${esc(sub)}</p>`);
-    for (const s of steps) out.push(step(n++, s, t));
-  }
+  out.push(`<div style="background:${C.card};border:1px solid ${C.line};border-radius:10px;` +
+    `padding:13px 15px">` +
+    `<p style="margin:0 0 5px;font-weight:700;color:${C.tealDeep}">${esc(b.moreHead)}</p>` +
+    `<p style="margin:0 0 7px;line-height:1.65">${esc(b.moreText)}</p>` +
+    `<p style="margin:0"><a href="${esc(b.moreUrl)}" style="color:${C.teal};font-weight:600">` +
+    `${esc(b.moreLabel)} &rarr;</a></p></div>`);
 
-  out.push(`<h3 style="margin:24px 0 10px;color:${C.tealDeep}">${esc(t.troubleHead)}</h3>`);
-  out.push(`<table style="width:100%;border-collapse:collapse"><tbody>` +
-    `<tr><th style="text-align:left;padding:0 10px 7px 0;border-bottom:2px solid ${C.line};` +
-    `color:${C.muted};font-size:.9em">${esc(t.troubleCol1)}</th>` +
-    `<th style="text-align:left;padding:0 0 7px 0;border-bottom:2px solid ${C.line};` +
-    `color:${C.muted};font-size:.9em">${esc(t.troubleCol2)}</th></tr>` +
-    t.trouble.map(([a, b]) =>
-      `<tr><td style="padding:9px 10px 9px 0;border-bottom:1px solid ${C.line};vertical-align:top;line-height:1.55">${esc(a)}</td>` +
-      `<td style="padding:9px 0;border-bottom:1px solid ${C.line};vertical-align:top;line-height:1.55">${esc(b)}</td></tr>`
-    ).join('') + `</tbody></table>`);
-
-  out.push(`<p style="margin:18px 0 0;color:${C.muted};font-size:.92em;line-height:1.7">${esc(t.footNote)}</p>`);
   out.push('</div>');
   return out.join('\n');
 }
@@ -143,12 +140,12 @@ const file = `<!DOCTYPE html>
 <b>&lt;/&gt;</b> (HTML Editor) ที่มุมขวาล่าง แล้ววางโค้ดในกรอบด้านล่างลงไป &rarr; Save
 </p>
 <p style="margin:0 0 10px;color:#B5642A;line-height:1.6">
-สร้างจาก assignment.html &mdash; ถ้าแก้ข้อความในหน้านั้น ให้สั่ง
+สร้างจาก content/assignment-copy.js &rarr; brief &mdash; ถ้าแก้ข้อความ ให้สั่ง
 <code>node tools/canvas-snippet.js</code> ใหม่ ไม่ต้องแก้ไฟล์นี้ด้วยมือ
 </p>
 <p style="margin:0 0 22px;color:#0A4F47;line-height:1.6">
-📷 <b>กรอบเส้นประสีส้ม</b> คือจุดที่ควรใส่รูปหน้าจอ &mdash; หลังวางลง Canvas แล้ว
-คลิกในกรอบ กด <b>Insert &rarr; Image</b> แล้วลบข้อความในกรอบทิ้ง
+นี่คือ<b>ฉบับย่อ</b> เอาเฉพาะจุดที่นักศึกษาต้องกด &mdash; ขั้นตอนละเอียด ภาพประกอบ
+และตารางแก้ปัญหา อยู่ในหน้า assignment.html ที่ลิงก์ไว้ท้ายข้อความ
 </p>
 
 <h2 style="margin:0 0 8px">ฉบับภาษาไทย &mdash; คัดลอกทั้งกล่อง</h2>

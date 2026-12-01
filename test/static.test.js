@@ -416,7 +416,7 @@ test('what gets pasted into Canvas survives its sanitizer', () => {
     // from the copy so the test follows the walkthrough instead of pinning it to
     // a number someone wrote down once.
     const L = assignmentStrings();
-    const steps = L.th.steps1.length + L.th.steps2.length;
+    const steps = L.th.brief.steps1.length + L.th.brief.steps2.length;
     assert.equal((box.match(/border-radius:50%/g) || []).length, steps);
   }
 });

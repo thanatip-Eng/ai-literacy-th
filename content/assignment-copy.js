@@ -12,6 +12,35 @@
   return {
 th: {
   back: "← กลับไปหน้าแบบประเมิน",
+  /* ฉบับย่อสำหรับวางเป็นคำอธิบายงานใน Canvas — เอาเฉพาะจุดที่ต้องกด
+     รายละเอียดทีละขั้น ภาพประกอบ และตารางแก้ปัญหา อยู่ในหน้าเต็มที่ลิงก์ไว้ */
+  brief: {
+    head: "ต้องทำอะไรบ้าง",
+    lead: "สองช่วงต่อกัน รวมประมาณ 25–35 นาที ทำจบในครั้งเดียวได้",
+    part1: "ช่วงที่ 1 · ในแอป — 10–12 นาที",
+    part2: "ช่วงที่ 2 · ในฟอร์มสะท้อนคิด — 15–20 นาที",
+    steps1: [
+      "เปิดแอปจากลิงก์ในหน้านี้ — ต้องกดจากใน Canvas เท่านั้น",
+      "ใส่ชื่อ แล้วเลือกกลุ่มสาขาให้ตรงกับคณะที่เรียนจริง",
+      "ตอบ 42 ข้อ ตามที่ทำจริง ไม่ใช่ตามที่ควรจะเป็น",
+      "อ่านหน้าผล แล้วในการ์ดคำถามสะท้อนคิด กด {ui:คัดลอกไปตอบในฟอร์ม}",
+      "ให้ดาวครบ 3 ข้อในกล่องให้คะแนน — ไม่ครบ ปุ่มส่งจะกดไม่ได้",
+      "กด {ui:📤 ส่งผลให้ผู้สอน} แล้วแคปรหัสยืนยัน 8 ตัวเก็บไว้ หรือกด {ui:💾 ดาวน์โหลดภาพยืนยัน}"
+    ],
+    steps2: [
+      "กด {ui:เปิดแบบสะท้อนคิด →} ในกล่องเดียวกัน — 5 ช่องแรกเติมมาให้แล้ว อย่าแก้",
+      "วางคำถามที่คัดลอกไว้ แล้วเขียนคำตอบต่อท้ายแต่ละข้อ",
+      "ตอบคำถามข้อสุดท้าย — ให้เวลากับข้อนี้มากที่สุด",
+      "กดส่งฟอร์ม แล้วเก็บหน้ายืนยันไว้"
+    ],
+    gradeHead: "คะแนนมาจากอะไร",
+    grade: "ไม่มีคำตอบถูกผิด และไม่ได้ให้คะแนนตามระดับที่ได้ · ช่วงที่ 1 ให้จากการทำครบและกดส่ง · ช่วงที่ 2 ให้จากความตรงไปตรงมาและความเฉพาะเจาะจง คำตอบกว้าง ๆ ที่ใครก็เขียนได้จะได้น้อยกว่าคำตอบสั้น ๆ ที่เป็นเรื่องของคุณจริง",
+    moreHead: "ติดตรงไหน หรืออยากดูละเอียด",
+    moreText: "เปิดหน้าวิธีทำงานฉบับเต็ม — มีทีละขั้นพร้อมภาพ และตารางอาการที่เจอบ่อยกับวิธีแก้",
+    moreLabel: "วิธีทำงาน AiStyle ฉบับเต็ม",
+    moreUrl: "https://ai-literacy-th.vercel.app/assignment.html"
+  },
+
   // ขึ้นเฉพาะในฉบับ Canvas (docs/canvas-paste.html) — assignment.html ไม่แสดง
   shotLabel: "ใส่รูปหน้าจอตรงนี้",
   title: "วิธีทำงาน AiStyle",
@@ -100,6 +129,36 @@ th: {
 },
 en: {
   back: "← Back to the assessment",
+  /* Short version for the Canvas assignment description — only the points
+     where the student has to press something. The step-by-step walkthrough,
+     the screenshots and the troubleshooting table live on the linked page. */
+  brief: {
+    head: "What you have to do",
+    lead: "Two parts, about 25–35 minutes in all. You can finish both in one sitting.",
+    part1: "Part 1 · In the app — 10–12 min",
+    part2: "Part 2 · In the reflection form — 15–20 min",
+    steps1: [
+      "Open the app from the link on this page — it has to be opened from inside Canvas",
+      "Enter your name, then pick the field group your faculty belongs to",
+      "Answer 42 items, the way you actually work rather than the way you think you should",
+      "Read the result, then press {ui:Copy these to answer in the form} in the reflection-questions card",
+      "Rate all three feedback questions — the submit button stays disabled until you do",
+      "Press {ui:📤 Send results to instructor} and screenshot the 8-character code, or press {ui:💾 Download receipt image}"
+    ],
+    steps2: [
+      "Press {ui:Open the reflection form →} in that same box — the first five fields are filled in for you, leave them alone",
+      "Paste the questions you copied, then write your answer under each one",
+      "Answer the last question — give this one the most time",
+      "Submit the form and keep its confirmation page"
+    ],
+    gradeHead: "What you are marked on",
+    grade: "There are no right answers, and your mark does not depend on the level you land on. Part 1 is marked on completing and submitting. Part 2 is marked on honesty and specificity — a general answer anyone could have written scores lower than a short one that is clearly about you.",
+    moreHead: "Stuck, or want the detail",
+    moreText: "Open the full walkthrough — every step with screenshots, and a table of the common problems and what to do about them.",
+    moreLabel: "The full AiStyle walkthrough",
+    moreUrl: "https://ai-literacy-th.vercel.app/assignment.html"
+  },
+
   shotLabel: "Screenshot goes here",
   title: "How to do the AiStyle assignment",
   lead: "Two parts, about 25–30 minutes in total. You can finish both in one sitting. Read this page before you start so you don't have to redo anything.",
