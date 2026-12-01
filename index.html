@@ -196,6 +196,51 @@
   .sub-details[open] summary::before{content:"▾ "}
   .without-ai{border-left:4px solid var(--amber)}
   .without-ai-alert{background:#fdf4e7;border-color:#C9822F}
+  /* The twelve on the intro. Three columns at every width: the point is the
+     3-wide shape, so it must survive a phone — the cells shrink, they do not
+     reflow into one column. */
+  .twelve{margin-top:30px;padding-top:24px;border-top:1px dashed var(--line)}
+  .twelve-h{
+    font-family:"Chakra Petch",sans-serif;font-size:1.05rem;font-weight:700;
+    color:var(--ink);margin:0 0 5px;line-height:1.4
+  }
+  .twelve-sub{font-size:.9rem;line-height:1.55;color:var(--muted);margin:0 0 16px}
+  .twelve-head-row,.twelve-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .twelve-col-h{
+    text-align:center;font-family:"Chakra Petch",sans-serif;font-size:.76rem;
+    font-weight:700;letter-spacing:.03em;color:#6E4356;padding-bottom:2px
+  }
+  .twelve-row-h{
+    font-family:"Chakra Petch",sans-serif;font-size:.84rem;font-weight:700;
+    color:var(--row-color);margin:14px 0 6px;display:flex;align-items:center;gap:7px
+  }
+  .twelve-row-h::before{
+    content:"";width:9px;height:9px;border-radius:50%;background:var(--row-color);flex:0 0 auto
+  }
+  .twelve-cell{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:9px 5px 10px;cursor:pointer;font:inherit;color:var(--ink);
+    transition:border-color .15s, box-shadow .15s, transform .15s
+  }
+  .twelve-cell img{
+    width:100%;max-width:70px;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block
+  }
+  .twelve-cell-name{font-size:.74rem;line-height:1.35;text-align:center;color:var(--muted)}
+  .twelve-cell:hover{border-color:#B99AA8;transform:translateY(-1px)}
+  .twelve-cell.on{
+    border-color:#8A5A6E;box-shadow:0 0 0 2px rgba(138,90,110,.22);background:#FBF6F8
+  }
+  .twelve-cell.on .twelve-cell-name{color:#6E4356;font-weight:600}
+  .twelve-detail{
+    margin-top:16px;padding:14px 16px;border-left:3px solid #8A5A6E;
+    background:#FBF6F8;border-radius:0 12px 12px 0
+  }
+  .twelve-detail-name{
+    font-family:"Chakra Petch",sans-serif;font-size:1rem;font-weight:700;color:var(--ink)
+  }
+  .twelve-detail-en{font-size:.8rem;color:var(--muted);margin-top:1px}
+  .twelve-detail p{margin:8px 0 0;line-height:1.65}
   .field-check{border-left:4px solid var(--teal)}
   /* The style card. Its own hue, and a meter with no figure on it: the pin
      says where between two described ways of working the person sits. */
@@ -1137,6 +1182,16 @@
         </div>
         <span class="qm-x" data-i18n="quadrantAxisPartnership">ความสัมพันธ์กับ AI</span>
       </div>
+
+      <!-- The third axis made visible. The map above teaches the two scored
+           axes; this says, in pictures rather than in a sentence, that each of
+           those four splits three ways. -->
+      <div class="twelve">
+        <h3 class="twelve-h" data-i18n="twelveHead">แล้วแต่ละแบบยังแยกได้อีก 3 สไตล์ — รวมเป็น 12 แบบ</h3>
+        <p class="twelve-sub" data-i18n="twelveSub">สไตล์บอกว่าคุณเอา AI ไปใช้กับอะไร ไม่ได้บอกว่าใช้ได้ดีแค่ไหน — แตะรูปเพื่อดูคำอธิบาย</p>
+        <div class="twelve-grid" id="introTwelveGrid"></div>
+        <div class="twelve-detail" id="introTwelveDetail" hidden></div>
+      </div>
     </section>
 
     <section class="about-card learn-more-card" aria-labelledby="learnMoreHeading">
@@ -1716,6 +1771,7 @@ function applyI18n(){
   renderIntroLevels();
   renderFrameworkDiagram();
   renderQuadrantGrid('introQuadrantGrid', null);
+  renderTwelveGrid('introTwelveGrid', 'introTwelveDetail');
   if(document.getElementById('role').classList.contains('active')) renderRoleOptions();
   if(document.getElementById('quiz').classList.contains('active')) renderQ();
   if(document.getElementById('result').classList.contains('active') && window.__res){
@@ -3597,6 +3653,80 @@ const QUADRANT_ICONS = {
   director: () => `<img src="assets/quadrant-director.png" alt="" loading="lazy">`
 };
 
+/* The twelve, as a picture. Rows follow the matrix above — top row first — so
+   the eye can carry a quadrant down from the map into its three styles. Each
+   cell is a button rather than a link: tapping one fills the panel underneath
+   instead of navigating away from the intro. */
+function renderTwelveGrid(gridId, detailId){
+  const box = document.getElementById(gridId);
+  const detail = document.getElementById(detailId);
+  if(!box || !PARTNERSHIP || !STYLE_AXIS) return;
+  box.innerHTML = '';
+  if(detail){ detail.hidden = true; detail.textContent = ''; }
+  const bands = STYLE_AXIS.bands;
+
+  const headRow = document.createElement('div');
+  headRow.className = 'twelve-head-row';
+  bands.forEach(b => {
+    const h = document.createElement('span');
+    h.className = 'twelve-col-h';
+    h.textContent = tx(b.label);
+    headRow.appendChild(h);
+  });
+  box.appendChild(headRow);
+
+  ['autopilot', 'director', 'novice', 'coach'].forEach(qKey => {
+    const q = PARTNERSHIP.quadrants[qKey];
+    if(!q) return;
+    const rowH = document.createElement('div');
+    rowH.className = 'twelve-row-h';
+    rowH.style.setProperty('--row-color', q.color);
+    rowH.textContent = tx(q.name);
+    box.appendChild(rowH);
+
+    const cells = document.createElement('div');
+    cells.className = 'twelve-cells';
+    bands.forEach(b => {
+      const cell = STYLE_AXIS.cells[CORE.styleCellKey(qKey, b.key)];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'twelve-cell';
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      img.alt = '';
+      img.src = quadrantAvatarSrc(qKey, b.key);
+      const label = document.createElement('span');
+      label.className = 'twelve-cell-name';
+      label.textContent = cell && cell.nick ? tx(cell.nick) : tx(q.name);
+      btn.append(img, label);
+      btn.addEventListener('click', () => {
+        box.querySelectorAll('.twelve-cell.on').forEach(el => el.classList.remove('on'));
+        btn.classList.add('on');
+        if(!detail) return;
+        detail.textContent = '';
+        const name = document.createElement('div');
+        name.className = 'twelve-detail-name';
+        name.textContent = `${tx(q.name)} · ${tx(b.label)}`;
+        detail.appendChild(name);
+        if(cell && cell.en){
+          const en = document.createElement('div');
+          en.className = 'twelve-detail-en';
+          en.textContent = cell.nick ? `${tx(cell.nick)} — ${cell.en}` : cell.en;
+          detail.appendChild(en);
+        }
+        if(cell && cell.text){
+          const p = document.createElement('p');
+          p.textContent = tx(cell.text);
+          detail.appendChild(p);
+        }
+        detail.hidden = false;
+      });
+      cells.appendChild(btn);
+    });
+    box.appendChild(cells);
+  });
+}
+
 function renderQuadrantGrid(containerId, currentKey){
   const box = document.getElementById(containerId);
   if(!box || !PARTNERSHIP) return;
@@ -4228,6 +4358,7 @@ function canvasView(){ return !!CONNECT_MODE || demoCanvas(); }
 renderIntroLevels();
 renderFrameworkDiagram();
 renderQuadrantGrid('introQuadrantGrid', null);
+renderTwelveGrid('introTwelveGrid', 'introTwelveDetail');
 updateToggleUI();
 applyI18n();
 initConnectMode();
