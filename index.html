@@ -2513,6 +2513,15 @@ async function submitMicroFeedback(){
   const box = document.getElementById('microFb');
   box.classList.add('done');
   document.getElementById('mfbThanks').hidden = false;
+  /* The heading asked for something that has now been given — leaving it on
+     "before you send your result" is the same mismatch between a label and the
+     state behind it that the receipt box had. Swapping the data-i18n key, not
+     just the text, so a language switch keeps the done wording. */
+  const head = box.querySelector('.mfb-head');
+  if(head){
+    head.dataset.i18n = 'mfbHeadDone';
+    head.textContent = t('mfbHeadDone');
+  }
   updateMfbGate();
 }
 
