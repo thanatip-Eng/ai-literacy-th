@@ -551,7 +551,7 @@
               humsoc: {th: "ก่อนลงพื้นที่ ฉันให้ AI ช่วยระดมประเด็นสัมภาษณ์ แต่ตีความคำให้การเอง", en: "Before fieldwork, I let AI brainstorm interview angles but interpret the testimony myself"},
               artdes: {th: "รับโจทย์ใหม่ ฉันให้ AI ช่วยหา reference แต่คอนเซ็ปต์ของงานฉันคิดเอง", en: "A new brief arrives: I let AI find references, but the concept is mine"}
             }},
-          {th: "ฉันรู้ว่าฟีดโซเชียลและระบบแนะนำที่ใช้อยู่ทุกวันขับเคลื่อนด้วย AI ซึ่งเลือกและจัดลำดับสิ่งที่ฉันเห็น — และอาจสะท้อนอคติจากข้อมูลที่ใช้ฝึก", en: "I know the social feeds and recommendation systems I use daily are driven by AI that selects and ranks what I see — and can reflect biases in its training data", examples: {
+          {th: "ฉันรู้ว่าฟีดโซเชียลที่ฉันเลื่อนดูทุกวันใช้ AI เลือกว่าจะให้ฉันเห็นอะไรก่อน และสิ่งที่มันเลือกมาอาจเอียงไปทางใดทางหนึ่ง", en: "I know the feed I scroll every day uses AI to choose what I see first, and that what it picks can be skewed one way", examples: {
               health: {th: "ฉันเลื่อนฟีดเจอคำแนะนำสุขภาพที่ดูน่าเชื่อ แล้วนึกได้ว่าอัลกอริทึมเลือกมาให้ ไม่ใช่หลักฐาน", en: "I scroll past convincing health advice and remember an algorithm chose it, not the evidence"},
               engtech: {th: "ฉันค้นวิธีแก้โค้ด แล้วนึกได้ว่าผลที่ขึ้นก่อนถูกจัดอันดับมา ไม่ได้แปลว่าดีที่สุด", en: "I search for a fix and remember the top result was ranked there, not proven best"},
               scienat: {th: "ฉันค้นงานวิจัย แล้วนึกได้ว่าเปเปอร์ที่ขึ้นก่อนไม่ได้แปลว่าเป็นงานที่ดีที่สุด", en: "I search for papers and remember the first hit is not the best paper"},
@@ -643,7 +643,7 @@
         desc: {th: "ใช้ no-code/low-code หรือ API สร้างแอป แชตบอต หรือ workflow", en: "Use no-code/low-code tools or APIs to build apps, chatbots, or workflows"},
         color: "#1E8E63",
         items: [
-          {th: "เมื่อเจอปัญหางานซ้ำ ๆ ฉันมักวางแผนได้ว่าจะออกแบบ workflow ที่ให้ AI ทำงานหลายขั้นต่อเนื่องเพื่อแก้ปัญหานั้นอย่างไร", en: "When I hit a repetitive problem, I can usually map out a multi-step workflow where AI handles several stages to solve it", examples: {
+          {th: "เมื่อเจองานที่ต้องทำซ้ำ ๆ ฉันวางแผนได้ว่าจะให้ AI ทำต่อกันเป็นขั้น ๆ อย่างไรให้จบในครั้งเดียว", en: "When work repeats, I can plan how to have AI run it as steps that go through to the end in one pass", examples: {
               health: {th: "ต้องทบทวนวรรณกรรมเป็นร้อยเปเปอร์ ฉันวางขั้นตอนคัดกรองให้ AI ทำต่อกันเป็นชุด", en: "Facing hundreds of papers, I design a screening pipeline AI runs as one chain"},
               engtech: {th: "งานเดิมซ้ำทุกสัปดาห์ ฉันต่อขั้นตอนดึงข้อมูล ทำความสะอาด สรุปผล ให้ทำงานต่อกัน", en: "Facing the same job every week, I chain fetch, clean and summarize into one flow"},
               scienat: {th: "ข้อมูลเข้ามาทุกสัปดาห์ ฉันวางขั้นตอนข้อมูลดิบ ตรวจคุณภาพ วิเคราะห์ ให้ทำซ้ำได้", en: "With data arriving every week, I build a repeatable raw, quality-check, analysis chain"},
@@ -1013,15 +1013,15 @@
         {th: "ฉันเคยใช้ข้อมูลจาก AI ในงานที่เกี่ยวกับผู้ป่วย โดยไม่ได้ตรวจกับแหล่งอ้างอิง", en: "I have used AI-sourced information in patient-related work without checking it against a reference", reverse: true}
       ],
       engtech: [
-        {th: "ถ้า AI เขียนโค้ดผิดตรรกะ (ไม่ใช่ error) ฉันน่าจะจับได้จากการอ่าน", en: "If AI wrote code with a logic error rather than a crash, I would probably catch it by reading", reverse: false},
+        {th: "ถ้า AI เขียนโค้ดที่รันผ่านปกติแต่ให้ผลลัพธ์ผิด ฉันน่าจะอ่านโค้ดแล้วเห็นเองว่าผิดตรงไหน", en: "If AI wrote code that runs fine but gives the wrong result, I would probably see where it went wrong by reading it", reverse: false},
         {th: "ก่อนเอาโค้ดที่ AI เขียนไปใช้ ฉันอธิบายได้ว่ามันทำงานอย่างไรทุกบรรทัด", en: "Before I use AI-written code, I can explain what every line of it does", reverse: false},
         {th: "ฉันรู้ว่าโค้ดหรือข้อมูลแบบไหนห้ามแปะลงแชต AI — คีย์ ข้อมูลผู้ใช้จริง โค้ดขององค์กร", en: "I know which code and data must never be pasted into an AI chat — keys, real user data, employer code", reverse: false},
-        {th: "ฉันทดสอบ edge case ด้วยตัวเองเสมอ ไม่ได้เชื่อแค่ว่ามันรันผ่าน", en: "I test the edge cases myself — I don't take 'it runs' as proof", reverse: false},
+        {th: "ฉันลองทดสอบกรณีแปลก ๆ หรือข้อมูลสุดขั้วด้วยตัวเอง ไม่ได้เชื่อแค่ว่ามันรันผ่าน", en: "I try the odd cases and the extreme inputs myself — I don't take 'it runs' as proof", reverse: false},
         {th: "ถ้าต้องเขียนโค้ดสำคัญโดยไม่มีผู้ช่วย AI เลย ฉันคงช้าลงมากจนส่งไม่ทัน", en: "If I had to write something important with no AI assistant, I would slow down enough to miss the deadline", reverse: true},
         {th: "มีโค้ดอยู่ในโปรเจกต์ของฉันที่ฉันอธิบายไม่ได้ว่ามันทำงานอย่างไร", en: "There is code in my project that I cannot explain the workings of", reverse: true}
       ],
       scienat: [
-        {th: "ถ้า AI เลือกวิธีวิเคราะห์ที่ไม่เหมาะกับข้อมูลของฉัน ฉันน่าจะรู้ตัว", en: "If AI chose an analysis method that didn't suit my data, I would probably notice", reverse: false},
+        {th: "ถ้า AI เลือกวิธีวิเคราะห์ที่ไม่เหมาะกับข้อมูลของฉัน ฉันพอจะบอกได้ว่ามันไม่เหมาะ", en: "If AI picks an analysis method that does not suit my data, I can tell that it does not", reverse: false},
         {th: "ฉันตรวจสมมติฐานทางสถิติด้วยตัวเองก่อนเชื่อผลที่ AI คำนวณให้", en: "I check the statistical assumptions myself before trusting a result AI computed", reverse: false},
         {th: "ฉันอธิบายได้ว่าตัวเลขทุกตัวในรายงานของฉันมาจากขั้นตอนอะไร", en: "I can account for every number in my report and the step it came from", reverse: false},
         {th: "ฉันรู้ว่าข้อมูลดิบแบบไหนยังไม่ควรอัปโหลดให้ AI", en: "I know which raw data should not be uploaded to AI yet", reverse: false},
@@ -1030,7 +1030,7 @@
       ],
       bizpol: [
         {th: "ถ้า AI อ้างตัวเลขหรือข้อกฎหมายผิด ฉันน่าจะจับได้จากการตามไปดูต้นฉบับ", en: "If AI cited a figure or a legal provision wrongly, I would probably catch it by checking the source", reverse: false},
-        {th: "ฉันตอบคำถามเจาะลึกเรื่องข้อเสนอของตัวเองได้ โดยไม่ต้องเปิดสคริปต์", en: "I can answer hard questions about my own recommendation without opening my notes", reverse: false},
+        {th: "เวลามีคนถามแย้งหรือมีคำถามเกี่ยวกับงานที่ฉันทำและฉันนำเสนอ ฉันตอบได้เองโดยไม่ต้องเปิดโพยที่เตรียมไว้", en: "When someone challenges or asks about work I did and presented, I can answer it myself without opening the notes I prepared", reverse: false},
         {th: "ฉันรู้ว่าข้อมูลขององค์กรหรือลูกค้าแบบไหนห้ามให้ AI แตะ", en: "I know which company or client information AI must not touch", reverse: false},
         {th: "ก่อนเชื่อบทวิเคราะห์ของ AI ฉันมักลองหาเหตุผลของฝั่งตรงข้ามด้วย", en: "Before trusting an AI analysis, I look for the case against it", reverse: false},
         {th: "ถ้าต้องวิเคราะห์เคสสดโดยไม่มี AI ผลงานคงไม่ดีเท่าที่เคยส่งไป", en: "If I had to analyze a case live without AI, my work would not match what I have handed in", reverse: true},
@@ -1039,7 +1039,7 @@
       humsoc: [
         {th: "ถ้า AI อ้างงานวิจัยหรือผู้แต่งที่ไม่มีอยู่จริง ฉันน่าจะจับได้", en: "If AI cited a study or an author that doesn't exist, I would probably catch it", reverse: false},
         {th: "ข้อโต้แย้งหลักในงานเขียนของฉันมาจากการอ่านและการคิดของตัวเอง", en: "The central argument in my writing comes from my own reading and thinking", reverse: false},
-        {th: "ฉันปกป้องข้อมูลของผู้ให้ข้อมูลหรือผู้เรียนเสมอ ก่อนให้ AI แตะ", en: "I protect informants' or learners' data before AI touches any of it", reverse: false},
+        {th: "ก่อนเอาข้อมูลคนอื่นให้ AI แตะ ฉันปกปิดตัวตนของเจ้าของข้อมูลก่อนเสมอ", en: "Before I let AI touch someone else's data, I always remove anything that identifies them", reverse: false},
         {th: "ฉันอธิบายทฤษฎีที่อ้างในงานด้วยคำของตัวเองได้", en: "I can explain the theory I cite in my own words", reverse: false},
         {th: "ถ้าต้องเขียนงานวิเคราะห์สดในห้องสอบ คงเขียนได้ไม่ดีเท่างานที่ส่ง", en: "If I had to write an analysis live in an exam, it would not match the work I hand in", reverse: true},
         {th: "ฉันเคยส่งงานที่ AI เรียบเรียงให้ ทั้งที่ยังไม่ได้อ่านต้นฉบับที่มันอ้าง", en: "I have handed in work AI composed without reading the sources it cited", reverse: true}
@@ -1379,7 +1379,7 @@
           name: {th: "ตรวจสอบและรับผิดชอบ", en: "Verify & Own"},
           desc: {th: "ตรวจสอบผลของ AI และรับผิดชอบในผลงานของตัวเอง", en: "Check AI output and take responsibility for your work"},
           items: [
-            {th: "ฉันเคยจับได้ว่า AI ตอบอย่างมั่นใจแต่ผิด เพราะฉันตรวจสอบกับแหล่งอื่นก่อนนำไปใช้", en: "I've caught AI being confidently wrong — because I checked against another source before using its answer", reverse: false, examples: {
+            {th: "ก่อนเอาคำตอบของ AI ไปใช้จริง ฉันตรวจกับแหล่งอื่นก่อน", en: "Before I use an AI answer for real, I check it against another source", reverse: false, examples: {
                 health: {th: "AI บอกขนาดยามาอย่างมั่นใจ ฉันไปเปิดแนวทางเวชปฏิบัติแล้วพบว่าไม่ตรง", en: "AI states a dose confidently, I open the clinical guideline, and it doesn't match"},
                 engtech: {th: "AI อ้างว่าไลบรารีมีฟังก์ชันนี้ ฉันเปิดเอกสารแล้วไม่เจอ", en: "AI claims the library has this function, I open the docs, and it isn't there"},
                 scienat: {th: "AI ให้ค่าคงที่มา ฉันคำนวณซ้ำเองแล้วพบว่าหน่วยผิด", en: "AI gives me a constant, I redo the calculation, and the unit is wrong"},
@@ -1425,7 +1425,7 @@
           name: {th: "ใช้ทักษะมนุษย์เป็นแกน", en: "Human-skill lead"},
           desc: {th: "ใช้ empathy ความคิดสร้างสรรค์ และวิจารณญาณของตัวเองเป็นแกน AI เป็นตัวช่วย", en: "Lead with empathy, creativity, and judgment — AI assists"},
           items: [
-            {th: "เวลาคุยกับลูกค้า/เพื่อนร่วมงาน/ผู้ใช้ ฉันใช้การฟังและการสังเกตของตัวเองเป็นหลักในการทำความเข้าใจ ไม่ใช่ให้ AI สรุปแทน", en: "When talking with customers/colleagues/users, I rely on my own listening and observation to understand them — not on AI summaries", reverse: false, examples: {
+            {th: "เวลาต้องทำความเข้าใจคนอื่น — เพื่อนร่วมกลุ่ม เพื่อนร่วมงาน หรือลูกค้า — ฉันใช้การฟังและสังเกตของตัวเอง ไม่ใช่ให้ AI สรุปให้", en: "When I need to understand someone — a teammate, a colleague, a client — I rely on my own listening and observation, not on an AI summary", reverse: false, examples: {
                 health: {th: "ก่อนจะสรุปอาการ ฉันซักประวัติและสังเกตผู้ป่วยด้วยตัวเองก่อนเสมอ", en: "Before forming a picture, I take the history and observe the patient myself"},
                 engtech: {th: "ก่อนออกแบบฟีเจอร์ ฉันไปนั่งคุยกับผู้ใช้จริงด้วยตัวเอง", en: "Before designing a feature, I go and talk to real users myself"},
                 scienat: {th: "ก่อนสรุปผล ฉันลงแปลงหรือเข้าแล็บไปดูด้วยตาตัวเองก่อน", en: "Before drawing a conclusion, I go to the plot or the bench and look myself"},
@@ -1448,7 +1448,7 @@
           name: {th: "นำการทำงานของ AI", en: "Direction"},
           desc: {th: "คุณนำ AI ไม่ใช่ AI นำคุณ", en: "You steer AI, not AI steers you"},
           items: [
-            {th: "ก่อนถาม AI ฉันมักประเมินก่อนว่าตอนนี้ตัวเองรู้อะไรและยังไม่รู้อะไร แล้วเลือกวิธีใช้ให้เหมาะ — สั่งงานตรง ๆ ให้ช่วยระดมไอเดีย หรือให้ช่วยค้นเปิดมุมใหม่", en: "Before asking AI, I usually assess what I already know and don't know, then choose how to use it — direct instructions, brainstorming help, or open-ended research", reverse: false, examples: {
+            {th: "ก่อนถาม AI ฉันคิดก่อนว่าตัวเองอยากได้อะไร และรู้เรื่องนั้นอยู่แค่ไหนแล้ว", en: "Before I ask AI, I work out what I actually want and how much I already know about it", reverse: false, examples: {
                 health: {th: "ก่อนถาม AI ฉันรู้ตัวว่าติดตรงกลไกของโรค ไม่ใช่ตรงชื่อยา แล้วถามให้ตรงจุดนั้น", en: "Before asking, I know I'm stuck on the mechanism, not the drug name, and ask about that"},
                 engtech: {th: "ก่อนถาม AI ฉันรู้ตัวว่าติดตรงตรรกะ ไม่ใช่ตรงไวยากรณ์ แล้วถามให้ตรงจุดนั้น", en: "Before asking, I know I'm stuck on the logic, not the syntax, and ask about that"},
                 scienat: {th: "ก่อนถาม AI ฉันรู้ตัวว่าติดตรงการเลือกวิธี ไม่ใช่ตรงการคำนวณ แล้วถามให้ตรงจุดนั้น", en: "Before asking, I know I'm stuck on choosing the method, not the arithmetic, and ask about that"},
