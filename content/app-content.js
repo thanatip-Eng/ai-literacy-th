@@ -1379,7 +1379,7 @@
           name: {th: "ตรวจสอบและรับผิดชอบ", en: "Verify & Own"},
           desc: {th: "ตรวจสอบผลของ AI และรับผิดชอบในผลงานของตัวเอง", en: "Check AI output and take responsibility for your work"},
           items: [
-            {th: "ก่อนเอาคำตอบของ AI ไปใช้จริง ฉันตรวจกับแหล่งอื่นก่อน", en: "Before I use an AI answer for real, I check it against another source", reverse: false, examples: {
+            {th: "ก่อนเอาคำตอบของ AI ไปใช้จริง ฉันตรวจกับแหล่งอื่นก่อน", en: "Before I use an AI answer for real, I check it against another source", reverse: false, ends: {low: {th: "เห็นคำตอบดูสมเหตุสมผล ก็ใช้เลย", en: "Looks reasonable, so I use it"}, high: {th: "เปิดอีกแหล่งเทียบก่อนทุกครั้ง แม้คำตอบจะดูถูกแล้ว", en: "I open another source every time, even when the answer looks right"}}, examples: {
                 health: {th: "AI บอกขนาดยามาอย่างมั่นใจ ฉันไปเปิดแนวทางเวชปฏิบัติแล้วพบว่าไม่ตรง", en: "AI states a dose confidently, I open the clinical guideline, and it doesn't match"},
                 engtech: {th: "AI อ้างว่าไลบรารีมีฟังก์ชันนี้ ฉันเปิดเอกสารแล้วไม่เจอ", en: "AI claims the library has this function, I open the docs, and it isn't there"},
                 scienat: {th: "AI ให้ค่าคงที่มา ฉันคำนวณซ้ำเองแล้วพบว่าหน่วยผิด", en: "AI gives me a constant, I redo the calculation, and the unit is wrong"},
@@ -1387,7 +1387,7 @@
                 humsoc: {th: "AI อ้างชื่อผู้แต่งกับปีมา ฉันตามหาต้นฉบับแล้วไม่มีงานชิ้นนั้นอยู่จริง", en: "AI cites an author and year, I go looking, and the work doesn't exist"},
                 artdes: {th: "AI บอกชื่อศิลปินกับยุคสมัยมา ฉันค้นจริงแล้วพบว่าไม่ตรง", en: "AI names an artist and period, I look it up, and it doesn't check out"}
               }},
-            {th: "ถ้า AI ตอบเร็วและฟังดูสมเหตุสมผล ฉันมักนำไปใช้ทันที", en: "When AI answers quickly and sounds reasonable, I usually use it as-is", reverse: true, examples: {
+            {th: "ถ้า AI ตอบเร็วและฟังดูสมเหตุสมผล ฉันมักนำไปใช้ทันที", en: "When AI answers quickly and sounds reasonable, I usually use it as-is", reverse: true, ends: {low: {th: "ตอบเร็วแค่ไหนก็ยังต้องตรวจก่อนอยู่ดี", en: "However fast the answer, I still check it first"}, high: {th: "ถ้าอ่านแล้วลื่น ก็ใช้ต่อได้เลย", en: "If it reads smoothly, I take it straight on"}}, examples: {
                 health: {th: "AI อธิบายกลไกของโรคมาฟังดูเข้าท่า ฉันใส่ลงรายงานเลยโดยไม่ได้เช็ค", en: "AI explains a disease mechanism plausibly, and I put it in the report without checking"},
                 engtech: {th: "โค้ดที่ AI ให้มาคอมไพล์ผ่าน ฉันก็ถือว่าใช้ได้แล้วส่งเลย", en: "The code AI gave me compiles, so I take it as correct and ship it"},
                 scienat: {th: "กราฟที่ได้ออกมาสวย ฉันก็ถือว่าผลถูกแล้วใส่ลงรายงาน", en: "The chart comes out clean, so I call the result right and put it in the report"},
@@ -1402,7 +1402,7 @@
           name: {th: "เลือกใช้อย่างมีสติ", en: "Restraint"},
           desc: {th: "รู้ว่าเมื่อใดควรใช้ AI และเมื่อใดควรลงมือเอง", en: "Know when to use AI and when to do it yourself"},
           items: [
-            {th: "มีบางงานที่ฉันเลือกทำเองโดยไม่เปิด AI เพราะอยากให้ออกมาเป็นแบบที่ฉันคิดจริง ๆ", en: "There are tasks I choose to do without AI because I want the result to truly reflect my own thinking", reverse: false, examples: {
+            {th: "มีบางงานที่ฉันเลือกทำเองโดยไม่เปิด AI เพราะอยากให้ออกมาเป็นแบบที่ฉันคิดจริง ๆ", en: "There are tasks I choose to do without AI because I want the result to truly reflect my own thinking", reverse: false, ends: {low: {th: "นึกไม่ออกว่ามีงานไหนที่ตั้งใจไม่เปิด AI", en: "I cannot think of work I deliberately keep AI out of"}, high: {th: "มีงานบางประเภทที่ตั้งใจไม่เปิด AI เลย เพราะอยากให้เป็นของตัวเอง", en: "Some kinds of work I keep AI out of on purpose, so they stay mine"}}, examples: {
                 health: {th: "ถึงเวลาเขียนบันทึกสะท้อนคิดหลังออกฝึก ฉันเลือกเขียนเองโดยไม่เปิด AI", en: "Time to write my post-rotation reflection, and I choose to write it without opening AI"},
                 engtech: {th: "เจอโจทย์อัลกอริทึม ฉันเลือกแก้เองโดยไม่เปิด AI เพราะอยากเข้าใจจริง ๆ", en: "Faced with an algorithm problem, I solve it without AI because I want to really understand it"},
                 scienat: {th: "เจอโจทย์พิสูจน์ ฉันเลือกไล่ด้วยมือเองจนจบโดยไม่เปิด AI", en: "Faced with a proof, I work it through by hand without opening AI"},
@@ -1410,7 +1410,7 @@
                 humsoc: {th: "ต้องเขียนเรียงความแสดงจุดยืน ฉันเลือกเขียนเอง เพราะอยากให้เป็นความคิดฉันจริง ๆ", en: "Writing an essay that takes a position, I write it myself so the view is genuinely mine"},
                 artdes: {th: "เริ่มงานใหม่ ฉันเลือกร่างด้วยมือเองก่อน เพื่อรักษาลายเส้นของตัวเอง", en: "Starting a new piece, I sketch by hand first to keep my own line"}
               }},
-            {th: "ช่วงหลัง ๆ แทบทุกงานฉันจะเปิด AI ก่อนเป็นอย่างแรก แม้แต่งานที่ฉันทำเองได้เร็วกว่า", en: "Lately I open AI first for almost every task — even ones I could do faster myself", reverse: true, examples: {
+            {th: "ช่วงหลัง ๆ แทบทุกงานฉันจะเปิด AI ก่อนเป็นอย่างแรก แม้แต่งานที่ฉันทำเองได้เร็วกว่า", en: "Lately I open AI first for almost every task — even ones I could do faster myself", reverse: true, ends: {low: {th: "ยังเริ่มจากลงมือเองก่อนเป็นปกติ", en: "I still start by doing it myself"}, high: {th: "จะทำอะไรก็เปิด AI เป็นอย่างแรกไว้ก่อน", en: "Whatever it is, AI is the first thing I open"}}, examples: {
                 health: {th: "เลกเชอร์เพิ่งจบ ฉันเปิด AI ให้สรุปทันที ทั้งที่จดเองก็เร็วกว่า", en: "The lecture just ended and I open AI to summarize it, though noting it myself is faster"},
                 engtech: {th: "ต้องเขียนโค้ดสั้น ๆ ที่ทำเองได้ในห้านาที ฉันก็ยังเปิด AI ก่อน", en: "For a snippet I could write in five minutes, I still open AI first"},
                 scienat: {th: "ต้องคำนวณเลขง่าย ๆ ที่กดเครื่องคิดเลขก็เสร็จ ฉันก็ยังไปถาม AI", en: "For arithmetic a calculator would finish, I still go and ask AI"},
@@ -1425,7 +1425,7 @@
           name: {th: "ใช้ทักษะมนุษย์เป็นแกน", en: "Human-skill lead"},
           desc: {th: "ใช้ empathy ความคิดสร้างสรรค์ และวิจารณญาณของตัวเองเป็นแกน AI เป็นตัวช่วย", en: "Lead with empathy, creativity, and judgment — AI assists"},
           items: [
-            {th: "เวลาต้องทำความเข้าใจคนอื่น — เพื่อนร่วมกลุ่ม เพื่อนร่วมงาน หรือลูกค้า — ฉันใช้การฟังและสังเกตของตัวเอง ไม่ใช่ให้ AI สรุปให้", en: "When I need to understand someone — a teammate, a colleague, a client — I rely on my own listening and observation, not on an AI summary", reverse: false, examples: {
+            {th: "เวลาต้องทำความเข้าใจคนอื่น — เพื่อนร่วมกลุ่ม เพื่อนร่วมงาน หรือลูกค้า — ฉันใช้การฟังและสังเกตของตัวเอง ไม่ใช่ให้ AI สรุปให้", en: "When I need to understand someone — a teammate, a colleague, a client — I rely on my own listening and observation, not on an AI summary", reverse: false, ends: {low: {th: "ให้ AI สรุปว่าเขาต้องการอะไร แล้วเชื่อตามนั้น", en: "I let AI summarise what they want and go with that"}, high: {th: "ฟังเองจนเข้าใจ แล้วค่อยใช้ AI ช่วยเรียบเรียง", en: "I listen until I understand, then use AI to tidy it up"}}, examples: {
                 health: {th: "ก่อนจะสรุปอาการ ฉันซักประวัติและสังเกตผู้ป่วยด้วยตัวเองก่อนเสมอ", en: "Before forming a picture, I take the history and observe the patient myself"},
                 engtech: {th: "ก่อนออกแบบฟีเจอร์ ฉันไปนั่งคุยกับผู้ใช้จริงด้วยตัวเอง", en: "Before designing a feature, I go and talk to real users myself"},
                 scienat: {th: "ก่อนสรุปผล ฉันลงแปลงหรือเข้าแล็บไปดูด้วยตาตัวเองก่อน", en: "Before drawing a conclusion, I go to the plot or the bench and look myself"},
@@ -1433,7 +1433,7 @@
                 humsoc: {th: "ก่อนวิเคราะห์ ฉันลงพื้นที่ไปฟังผู้ให้ข้อมูลด้วยตัวเองก่อน", en: "Before analyzing, I go into the field and listen to my informants myself"},
                 artdes: {th: "ก่อนเริ่มออกแบบ ฉันไปฟังโจทย์และดูพื้นที่จริงด้วยตัวเอง", en: "Before designing, I hear the brief and see the real space myself"}
               }},
-            {th: "หลายครั้งงานที่ฉันส่งออกไป แนวคิดหลักมาจาก AI มากกว่ามาจากตัวฉันเอง", en: "Often, the core ideas in work I hand in come more from AI than from me", reverse: true, examples: {
+            {th: "หลายครั้งงานที่ฉันส่งออกไป แนวคิดหลักมาจาก AI มากกว่ามาจากตัวฉันเอง", en: "Often, the core ideas in work I hand in come more from AI than from me", reverse: true, ends: {low: {th: "แกนความคิดเป็นของฉัน AI แค่ช่วยขัดเกลา", en: "The core thinking is mine, AI only polishes it"}, high: {th: "ถ้าถามว่าไอเดียนี้มาจากไหน ต้องตอบว่ามาจาก AI", en: "If asked where the idea came from, I would have to say AI"}}, examples: {
                 health: {th: "แผนการดูแลผู้ป่วยที่ฉันส่ง แนวคิดหลักมาจาก AI มากกว่ามาจากที่ฉันตรวจมาเอง", en: "In the care plan I hand in, the thinking is more AI's than what I observed myself"},
                 engtech: {th: "แนวทางออกแบบระบบในโปรเจกต์ที่ฉันส่ง มาจาก AI มากกว่ามาจากที่ฉันคิดเอง", en: "In the project I submit, the system design is more AI's than mine"},
                 scienat: {th: "สมมติฐานกับวิธีวิเคราะห์ในรายงานที่ฉันส่ง มาจาก AI มากกว่ามาจากข้อมูลที่ฉันเห็น", en: "In the report I hand in, the hypothesis and method came from AI more than from my data"},
@@ -1448,7 +1448,7 @@
           name: {th: "นำการทำงานของ AI", en: "Direction"},
           desc: {th: "คุณนำ AI ไม่ใช่ AI นำคุณ", en: "You steer AI, not AI steers you"},
           items: [
-            {th: "ก่อนถาม AI ฉันคิดก่อนว่าตัวเองอยากได้อะไร และรู้เรื่องนั้นอยู่แค่ไหนแล้ว", en: "Before I ask AI, I work out what I actually want and how much I already know about it", reverse: false, examples: {
+            {th: "ก่อนถาม AI ฉันคิดก่อนว่าตัวเองอยากได้อะไร และรู้เรื่องนั้นอยู่แค่ไหนแล้ว", en: "Before I ask AI, I work out what I actually want and how much I already know about it", reverse: false, ends: {low: {th: "นึกอะไรได้ก็พิมพ์ถามไปก่อน", en: "I type whatever comes to mind and ask"}, high: {th: "รู้ว่าตัวเองอยากได้อะไรก่อนจะเริ่มพิมพ์", en: "I know what I want before I start typing"}}, examples: {
                 health: {th: "ก่อนถาม AI ฉันรู้ตัวว่าติดตรงกลไกของโรค ไม่ใช่ตรงชื่อยา แล้วถามให้ตรงจุดนั้น", en: "Before asking, I know I'm stuck on the mechanism, not the drug name, and ask about that"},
                 engtech: {th: "ก่อนถาม AI ฉันรู้ตัวว่าติดตรงตรรกะ ไม่ใช่ตรงไวยากรณ์ แล้วถามให้ตรงจุดนั้น", en: "Before asking, I know I'm stuck on the logic, not the syntax, and ask about that"},
                 scienat: {th: "ก่อนถาม AI ฉันรู้ตัวว่าติดตรงการเลือกวิธี ไม่ใช่ตรงการคำนวณ แล้วถามให้ตรงจุดนั้น", en: "Before asking, I know I'm stuck on choosing the method, not the arithmetic, and ask about that"},
@@ -1456,7 +1456,7 @@
                 humsoc: {th: "ก่อนถาม AI ฉันรู้ตัวว่าติดตรงกรอบวิเคราะห์ ไม่ใช่ตรงตัวข้อมูล แล้วถามให้ตรงจุดนั้น", en: "Before asking, I know I'm stuck on the framework, not the data, and ask about that"},
                 artdes: {th: "ก่อนถาม AI ฉันรู้ตัวว่าติดตรงคอนเซ็ปต์ ไม่ใช่ตรงเทคนิค แล้วถามให้ตรงจุดนั้น", en: "Before asking, I know I'm stuck on the concept, not the technique, and ask about that"}
               }},
-            {th: "ฉันมักพิมพ์ถาม AI ก่อน แล้วค่อยคิดตามแนวทางที่มันเสนอมา", en: "I usually ask AI first, then shape my thinking around whatever it suggests", reverse: true, examples: {
+            {th: "ฉันมักพิมพ์ถาม AI ก่อน แล้วค่อยคิดตามแนวทางที่มันเสนอมา", en: "I usually ask AI first, then shape my thinking around whatever it suggests", reverse: true, ends: {low: {th: "คิดโครงในหัวเสร็จแล้วค่อยเอาไปถาม", en: "I work out the shape in my head first, then ask"}, high: {th: "ให้ AI เสนอมาก่อน แล้วค่อยคิดต่อจากนั้น", en: "I let AI propose first and think on from there"}}, examples: {
                 health: {th: "ได้เคสมา ฉันให้ AI ไล่การวินิจฉัยแยกโรคก่อน แล้วค่อยคิดตามที่มันเสนอ", en: "A case arrives and I have AI list the differentials first, then think along its lines"},
                 engtech: {th: "เจอบั๊ก ฉันให้ AI เสนอวิธีแก้ก่อน แล้วค่อยคิดตามที่มันเสนอ", en: "A bug appears and I have AI propose a fix first, then think along its lines"},
                 scienat: {th: "ได้ข้อมูลมา ฉันให้ AI เลือกวิธีวิเคราะห์ก่อน แล้วค่อยคิดตามที่มันเสนอ", en: "Data arrives and I let AI pick the analysis first, then think along its lines"},
@@ -1471,7 +1471,7 @@
           name: {th: "เรียนรู้ ไม่ใช่แค่ได้คำตอบ", en: "Learn, not just answers"},
           desc: {th: "ใช้ AI เป็นติวเตอร์ที่ทำให้เข้าใจมากขึ้น ไม่ใช่คนทำงานแทน", en: "Use AI as a tutor that deepens understanding — not a stand-in that does the work"},
           items: [
-            {th: "เวลาใช้ AI กับเรื่องที่ต้องเรียนรู้ ฉันมักให้มันช่วยอธิบายและถามต่อ จนตัวเองเข้าใจพอที่จะอธิบายเองได้", en: "When I use AI on something I need to learn, I usually have it explain and take follow-up questions until I understand well enough to explain it myself", reverse: false, examples: {
+            {th: "เวลาใช้ AI กับเรื่องที่ต้องเรียนรู้ ฉันมักให้มันช่วยอธิบายและถามต่อ จนตัวเองเข้าใจพอที่จะอธิบายเองได้", en: "When I use AI on something I need to learn, I usually have it explain and take follow-up questions until I understand well enough to explain it myself", reverse: false, ends: {low: {th: "ได้คำตอบแล้วก็พอ ไม่ได้ถามต่อ", en: "Once I have the answer I stop, I do not ask further"}, high: {th: "ถามต่อจนอธิบายเรื่องนั้นให้เพื่อนฟังเองได้", en: "I keep asking until I could explain it to a friend myself"}}, examples: {
                 health: {th: "ไม่เข้าใจกลไกของยา ฉันถาม AI ต่อไปเรื่อย ๆ จนอธิบายให้เพื่อนฟังเองได้", en: "I don't follow a drug's mechanism, so I keep asking until I can explain it to a friend"},
                 engtech: {th: "ไม่เข้าใจโค้ดที่ได้มา ฉันถามต่อไปเรื่อย ๆ จนอธิบายได้ว่าแต่ละบรรทัดทำอะไร", en: "I don't follow the code I got, so I keep asking until I can explain every line"},
                 scienat: {th: "ไม่แน่ใจว่าทำไมต้องใช้วิธีนี้ ฉันถามต่อจนอธิบายได้ว่ามันเหมาะกับข้อมูลชุดนี้อย่างไร", en: "Unsure why this method, I keep asking until I can say why it fits this data"},
@@ -1479,7 +1479,7 @@
                 humsoc: {th: "อ่านทฤษฎีแล้วยังงง ฉันถามต่อจนอธิบายมันด้วยคำของตัวเองได้", en: "Still lost in a theory, I keep asking until I can explain it in my own words"},
                 artdes: {th: "ไม่รู้ว่าทำไมองค์ประกอบนี้ถึงเวิร์ก ฉันถามต่อจนอธิบายได้ด้วยตัวเอง", en: "Unsure why a composition works, I keep asking until I can say why myself"}
               }},
-            {th: "หลายครั้งฉันส่งงานที่ AI ทำให้ ทั้งที่ยังอธิบายเองไม่ได้ว่าเนื้อหาในนั้นถูกต้องหรือมาได้อย่างไร", en: "I often hand in work AI produced even though I couldn't yet explain whether its content is right or how it got there", reverse: true, examples: {
+            {th: "หลายครั้งฉันส่งงานที่ AI ทำให้ ทั้งที่ยังอธิบายเองไม่ได้ว่าเนื้อหาในนั้นถูกต้องหรือมาได้อย่างไร", en: "I often hand in work AI produced even though I couldn't yet explain whether its content is right or how it got there", reverse: true, ends: {low: {th: "ไม่ส่งอะไรที่ตัวเองอธิบายไม่ได้", en: "I do not hand in anything I cannot explain"}, high: {th: "เคยส่งงานที่ถ้าโดนถามกลางคาบคงตอบไม่ได้", en: "I have handed in work I could not have defended if asked in class"}}, examples: {
                 health: {th: "ฉันส่งรายงานกรณีศึกษาไปแล้ว ทั้งที่อธิบายเหตุผลทางคลินิกในนั้นเองไม่ได้", en: "I hand in a case report whose clinical reasoning I can't explain"},
                 engtech: {th: "ฉันส่งโค้ดที่รันผ่านไปแล้ว ทั้งที่อธิบายไม่ได้ว่ามันทำงานอย่างไร", en: "I hand in code that runs, though I can't say how it works"},
                 scienat: {th: "ฉันส่งผลวิเคราะห์ไปแล้ว ทั้งที่อธิบายไม่ได้ว่าได้ตัวเลขนี้มาอย่างไร", en: "I hand in results I can't say how I arrived at"},
@@ -1494,7 +1494,7 @@
           name: {th: "ปกป้องข้อมูล", en: "Data privacy"},
           desc: {th: "รู้ว่าข้อมูลไหนไม่ควรป้อนให้ AI และปกป้องข้อมูลของตัวเองและผู้อื่น", en: "Know what should never go into AI — and protect your own and others' data"},
           items: [
-            {th: "ก่อนป้อนอะไรให้ AI ฉันเช็คก่อนว่าไม่มีข้อมูลส่วนตัวของตัวเองหรือผู้อื่น หรือข้อมูลลับของงาน/องค์กร ปนอยู่ในนั้น", en: "Before feeding anything into AI, I check that it contains no personal data — mine or other people's — and no confidential work or organizational information", reverse: false, examples: {
+            {th: "ก่อนป้อนอะไรให้ AI ฉันเช็คก่อนว่าไม่มีข้อมูลส่วนตัวของตัวเองหรือผู้อื่น หรือข้อมูลลับของงาน/องค์กร ปนอยู่ในนั้น", en: "Before feeding anything into AI, I check that it contains no personal data — mine or other people's — and no confidential work or organizational information", reverse: false, ends: {low: {th: "วางลงไปเลย ไม่ได้ไล่ดูว่ามีอะไรติดไปบ้าง", en: "I paste it in without scanning what went along with it"}, high: {th: "ไล่ดูก่อนทุกครั้ง แล้วลบชื่อหรือเลขที่ไม่ควรหลุดออก", en: "I scan it first and strip names or numbers that should not leave"}}, examples: {
                 health: {th: "ก่อนให้ AI ช่วยสรุปเคส ฉันตัดชื่อ เลขประจำตัวผู้ป่วย และรายละเอียดที่ระบุตัวได้ออกก่อน", en: "Before asking AI to summarize a case, I strip names, hospital numbers and identifying details"},
                 engtech: {th: "ก่อนแปะโค้ดให้ AI ดู ฉันเอาคีย์ API และข้อมูลผู้ใช้จริงออกก่อน", en: "Before pasting code for AI, I remove API keys and real user data"},
                 scienat: {th: "ก่อนให้ AI ช่วยวิเคราะห์ ฉันตรวจว่าข้อมูลดิบที่ยังไม่ตีพิมพ์ไม่หลุดไปอยู่ในแชต", en: "Before asking AI to analyze, I check that unpublished raw data isn't going into the chat"},
@@ -1502,7 +1502,7 @@
                 humsoc: {th: "ก่อนให้ AI ช่วยวิเคราะห์บทสัมภาษณ์ ฉันปกปิดชื่อผู้ให้สัมภาษณ์ก่อน", en: "Before asking AI to analyze interviews, I anonymize the interviewees first"},
                 artdes: {th: "ก่อนอัปไฟล์ให้ AI ดู ฉันตรวจว่างานลูกค้าที่ยังไม่เปิดตัวไม่ติดไปด้วย", en: "Before uploading files for AI, I check that an unreleased client project isn't going with them"}
               }},
-            {th: "ฉันเคยวางข้อความหรือไฟล์งานจริงลงในแชต AI โดยไม่ได้หยุดคิดว่าในนั้นมีข้อมูลส่วนตัวหรือข้อมูลลับหรือเปล่า", en: "I've pasted real work text or files into an AI chat without stopping to think whether they contained personal or confidential information", reverse: true, examples: {
+            {th: "ฉันเคยวางข้อความหรือไฟล์งานจริงลงในแชต AI โดยไม่ได้หยุดคิดว่าในนั้นมีข้อมูลส่วนตัวหรือข้อมูลลับหรือเปล่า", en: "I've pasted real work text or files into an AI chat without stopping to think whether they contained personal or confidential information", reverse: true, ends: {low: {th: "ยังไม่เคยวางไฟล์งานจริงลงไปโดยไม่ดูก่อน", en: "I have never pasted real work in without looking first"}, high: {th: "เคยวางไฟล์จริงลงไปทั้งไฟล์ แล้วมานึกได้ทีหลัง", en: "I have pasted a whole real file in and only thought about it afterwards"}}, examples: {
                 health: {th: "ฉันเคยวางภาพหรือบันทึกจากหอผู้ป่วยลงแชต โดยไม่ได้หยุดคิดว่ามีข้อมูลผู้ป่วยอยู่ในนั้น", en: "I once pasted ward images or notes into a chat without stopping to think whose data was in them"},
                 engtech: {th: "ฉันเคยวางไฟล์โปรเจกต์ของที่ฝึกงานทั้งไฟล์ลงแชต โดยไม่ได้ดูว่ามีอะไรอยู่ในนั้น", en: "I once pasted a whole internship project file into a chat without looking at what was inside"},
                 scienat: {th: "ฉันเคยวางไฟล์ข้อมูลดิบของแล็บทั้งไฟล์ลงแชต โดยไม่ได้คิดว่ามันยังไม่ตีพิมพ์", en: "I once pasted a whole raw lab file into a chat without thinking that it was unpublished"},
@@ -1517,7 +1517,7 @@
           name: {th: "ทำเองได้เมื่อไม่มี AI", en: "Stands on your own"},
           desc: {th: "ถ้าวันนี้ไม่มี AI คุณยังทำงานและสอบได้ด้วยตัวเอง", en: "With AI switched off, you can still do the work and sit the exam"},
           items: [
-            {th: "ถ้าพรุ่งนี้ต้องสอบโดยไม่ให้ใช้ AI ฉันมั่นใจว่าทำเรื่องที่เคยให้ AI ช่วยได้ด้วยตัวเอง", en: "If tomorrow's exam banned AI, I'm confident I could do the things I usually get AI's help with", reverse: false, examples: {
+            {th: "ถ้าพรุ่งนี้ต้องสอบโดยไม่ให้ใช้ AI ฉันมั่นใจว่าทำเรื่องที่เคยให้ AI ช่วยได้ด้วยตัวเอง", en: "If tomorrow's exam banned AI, I'm confident I could do the things I usually get AI's help with", reverse: false, ends: {low: {th: "ถ้าไม่มี AI คงเริ่มไม่ถูกว่าจะทำยังไง", en: "Without AI I would not know where to start"}, high: {th: "เคยลองทำเองโดยไม่เปิด AI แล้วทำได้", en: "I have tried it without AI and managed"}}, examples: {
                   health: {th: "ถ้าพรุ่งนี้ต้องซักประวัติผู้ป่วยจริงโดยไม่มีตัวช่วย ฉันมั่นใจว่าทำได้", en: "If tomorrow I had to take a real patient history with no help, I am confident I could"},
                   engtech: {th: "ถ้าพรุ่งนี้ต้องเขียนโค้ดในห้องสอบโดยไม่มี autocomplete ฉันมั่นใจว่าทำได้", en: "If tomorrow I had to code in an exam with no autocomplete, I am confident I could"},
                   scienat: {th: "ถ้าพรุ่งนี้ต้องคำนวณและแปลผลการทดลองเองในห้องสอบ ฉันมั่นใจว่าทำได้", en: "If tomorrow I had to calculate and interpret a result in an exam, I am confident I could"},
@@ -1525,7 +1525,7 @@
                   humsoc: {th: "ถ้าพรุ่งนี้ต้องเขียนเรียงความวิเคราะห์สดในห้องสอบ ฉันมั่นใจว่าทำได้", en: "If tomorrow I had to write an analytical essay live in an exam, I am confident I could"},
                   artdes: {th: "ถ้าพรุ่งนี้ต้องร่างแบบหรือวาดสดต่อหน้าคณะกรรมการ ฉันมั่นใจว่าทำได้", en: "If tomorrow I had to sketch live in front of a jury, I am confident I could"}
                 }},
-            {th: "มีงานที่ฉันส่งผ่านมาได้เพราะ AI แต่ถ้าต้องทำสดในห้องสอบคงทำไม่ได้", en: "There is work I got through because of AI that I could not produce on my own in an exam room", reverse: true, examples: {
+            {th: "มีงานที่ฉันส่งผ่านมาได้เพราะ AI แต่ถ้าต้องทำสดในห้องสอบคงทำไม่ได้", en: "There is work I got through because of AI that I could not produce on my own in an exam room", reverse: true, ends: {low: {th: "งานที่ส่งไป ถ้าทำสดเองก็ได้ผลใกล้เคียงกัน", en: "What I handed in, I could produce live at about the same level"}, high: {th: "มีงานที่ผ่านมาได้เพราะ AI ล้วน ๆ", en: "Some of it got through on AI alone"}}, examples: {
                   health: {th: "ฉันนำเสนอเคสผ่านมาได้ แต่พอถูกถามรายละเอียดก็ตอบไม่ได้", en: "I got through a case presentation, but couldn't answer when asked for details"},
                   engtech: {th: "สไลด์โปรเจกต์ของฉันผ่านมาได้ แต่ฉันอธิบายสถาปัตยกรรมในสไลด์ตัวเองไม่ได้", en: "My project slides passed, but I couldn't explain the architecture on my own slide"},
                   scienat: {th: "สไลด์ผลการทดลองของฉันผ่านมาได้ แต่ฉันอธิบายวิธีวิเคราะห์ในนั้นไม่ได้", en: "My result slides passed, but I couldn't explain the method on them"},
@@ -1540,7 +1540,7 @@
           name: {th: "ยอมลำบากเพื่อให้เก่งขึ้น", en: "Willing to struggle"},
           desc: {th: "ยอมใช้เวลาและความยาก เพื่อให้ทักษะเป็นของตัวเองจริง ๆ", en: "You accept time and difficulty so the skill becomes genuinely yours"},
           items: [
-            {th: "ฉันยอมใช้เวลานานขึ้นทำเอง ในเรื่องที่รู้ว่าตัวเองต้องเก่งให้ได้", en: "I take the slower route and do it myself on the things I know I need to be good at", reverse: false, examples: {
+            {th: "ฉันยอมใช้เวลานานขึ้นทำเอง ในเรื่องที่รู้ว่าตัวเองต้องเก่งให้ได้", en: "I take the slower route and do it myself on the things I know I need to be good at", reverse: false, ends: {low: {th: "ถ้ามีทางที่เร็วกว่า ก็เลือกทางนั้น", en: "If there is a faster way, I take it"}, high: {th: "ยอมช้าลงในเรื่องที่ตั้งใจว่าต้องทำเองให้เป็น", en: "I accept being slower on the things I mean to master"}}, examples: {
                   health: {th: "ฉันนั่งทำความเข้าใจกลไกของโรคเองจนเข้าใจ ทั้งที่ถาม AI แล้วจบในนาทีเดียว", en: "I work out a disease mechanism myself, though asking AI would end it in a minute"},
                   engtech: {th: "ฉันไล่ดีบักเองจนเจอสาเหตุ ทั้งที่โยนให้ AI แก้ก็จบไปแล้ว", en: "I debug until I find the cause, though handing it to AI would have ended it"},
                   scienat: {th: "ฉันไล่คำนวณหรือพิสูจน์เองจนจบ ทั้งที่ให้ AI ทำก็เสร็จเร็วกว่า", en: "I work a calculation or proof through myself, though AI would finish it faster"},
@@ -1548,7 +1548,7 @@
                   humsoc: {th: "ฉันอ่านต้นฉบับเองทั้งเล่ม ทั้งที่อ่านฉบับย่อก็สอบผ่านแล้ว", en: "I read the original in full, though the summary would have got me through the exam"},
                   artdes: {th: "ฉันฝึกวาดหรือเขียนแบบเองซ้ำ ๆ จนมือขึ้น ทั้งที่ให้ AI สร้างให้ก็ได้งานแล้ว", en: "I draw or draft again and again until my hand knows it, though AI could just make it"}
                 }},
-            {th: "พอเริ่มรู้สึกยาก ฉันมักเปลี่ยนไปให้ AI ทำให้จบ ๆ", en: "As soon as it starts to feel hard, I tend to hand it to AI just to get it done", reverse: true, examples: {
+            {th: "พอเริ่มรู้สึกยาก ฉันมักเปลี่ยนไปให้ AI ทำให้จบ ๆ", en: "As soon as it starts to feel hard, I tend to hand it to AI just to get it done", reverse: true, ends: {low: {th: "ตอนยากคือตอนที่ยิ่งอยากลองเองต่อ", en: "The hard part is when I most want to keep going myself"}, high: {th: "พอติดแล้วก็โยนให้ AI ทำต่อจนจบ", en: "Once I am stuck I hand it over for AI to finish"}}, examples: {
                   health: {th: "พอเจอเคสที่ซับซ้อนจนเริ่มงง ฉันก็เปลี่ยนไปให้ AI สรุปให้เลย", en: "As soon as a case gets complex enough to confuse me, I switch to letting AI summarize it"},
                   engtech: {th: "พอบั๊กหายากจนเริ่มหงุดหงิด ฉันก็โยนโค้ดทั้งไฟล์ให้ AI แก้", en: "As soon as a bug gets frustrating, I throw the whole file at AI"},
                   scienat: {th: "พอสถิติเริ่มยากจนไม่แน่ใจ ฉันก็ให้ AI เลือกวิธีให้เลย", en: "As soon as the statistics get uncertain, I let AI pick the method"},
@@ -1563,7 +1563,7 @@
           name: {th: "เชื่อตัวเองพอ ๆ กับเชื่อ AI", en: "Trust your own judgment"},
           desc: {th: "เวลาที่คุณกับ AI เห็นไม่ตรงกัน คุณยังให้น้ำหนักกับความคิดตัวเอง", en: "When you and AI disagree, your own thinking still carries weight"},
           items: [
-            {th: "เวลาที่ความเห็นของฉันต่างจาก AI ฉันหาข้อมูลเพิ่มก่อนตัดสิน ไม่ใช่เปลี่ยนตามมันทันที", en: "When my view differs from AI's, I look into it before deciding — I don't just switch to its answer", reverse: false, examples: {
+            {th: "เวลาที่ความเห็นของฉันต่างจาก AI ฉันหาข้อมูลเพิ่มก่อนตัดสิน ไม่ใช่เปลี่ยนตามมันทันที", en: "When my view differs from AI's, I look into it before deciding — I don't just switch to its answer", reverse: false, ends: {low: {th: "ถ้าไม่ตรงกัน ก็คิดว่าเราคงเข้าใจผิดเอง", en: "If we disagree, I assume I am the one who got it wrong"}, high: {th: "ถ้าไม่ตรงกัน ไปหาข้อมูลเพิ่มก่อนแล้วค่อยตัดสิน", en: "If we disagree, I go and find out before deciding"}}, examples: {
                   health: {th: "AI แนะนำต่างจากที่เรียนมา ฉันไม่เปลี่ยนตามทันที แต่ไปเปิดแนวทางเวชปฏิบัติดูเอง", en: "AI suggests something different from what I was taught; I don't switch, I check the guideline myself"},
                   engtech: {th: "AI บอกว่าโค้ดฉันผิด ฉันไม่แก้ตามทันที แต่ไล่ดูทีละขั้นด้วยตัวเองก่อน", en: "AI says my code is wrong; I don't change it, I trace it myself first"},
                   scienat: {th: "AI เสนอวิธีที่ฉันรู้สึกว่าไม่เหมาะกับข้อมูล ฉันไปตรวจเงื่อนไขเองก่อนตัดสิน", en: "AI proposes a method I doubt fits my data; I check the assumptions myself before deciding"},
@@ -1571,7 +1571,7 @@
                   humsoc: {th: "AI ตีความข้อมูลต่างจากที่ฉันเห็นในพื้นที่ ฉันกลับไปอ่านบันทึกของตัวเองก่อน", en: "AI reads my data differently from what I saw in the field; I go back to my own notes first"},
                   artdes: {th: "AI บอกว่างานควรไปอีกทาง ฉันลองทำทั้งสองแบบมาเทียบก่อนตัดสิน", en: "AI says the piece should go another way; I make both and compare before deciding"}
                 }},
-            {th: "ถึงจะรู้สึกว่าไม่น่าใช่ แต่สุดท้ายฉันก็มักเชื่อ AI เพราะคิดว่ามันเก่งกว่าฉัน", en: "Even when something feels off, I usually go with AI because I assume it knows better than me", reverse: true, examples: {
+            {th: "ถึงจะรู้สึกว่าไม่น่าใช่ แต่สุดท้ายฉันก็มักเชื่อ AI เพราะคิดว่ามันเก่งกว่าฉัน", en: "Even when something feels off, I usually go with AI because I assume it knows better than me", reverse: true, ends: {low: {th: "ถ้ารู้สึกว่าไม่ใช่ ก็ยืนยันความเห็นตัวเอง", en: "If it feels wrong, I hold my own view"}, high: {th: "รู้สึกว่าไม่ใช่ แต่ก็เชื่อมันอยู่ดี", en: "It feels wrong and I go along with it anyway"}}, examples: {
                   health: {th: "ฉันรู้สึกว่าคำอธิบายไม่น่าใช่ แต่ก็ใช้ตาม เพราะคิดว่า AI รู้มากกว่าฉัน", en: "It felt off, but I used it anyway, because AI must know more than me"},
                   engtech: {th: "ฉันคิดว่าวิธีของตัวเองถูก แต่สุดท้ายก็แก้ตามที่ AI บอก", en: "I thought my own approach was right, but changed it to AI's in the end"},
                   scienat: {th: "ฉันสงสัยในผลที่ได้ แต่ไม่กล้าค้าน เลยรายงานตามที่ AI สรุปมา", en: "I doubted the result but didn't push back, so I reported AI's conclusion"},

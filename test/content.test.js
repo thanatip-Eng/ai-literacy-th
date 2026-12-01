@@ -385,3 +385,26 @@ test('no group is named after one of its own dimensions', () => {
       `group "${group.name.th}" shares its name with a dimension`);
   }
 });
+
+test('every partnership item spells out what answering 1 and 5 look like', () => {
+  // The owner asked for these after seeing them on the style axis: a Likert
+  // item is hard to place without two described situations to sit between.
+  // They read as "how true is this of me", so low is always the statement
+  // being untrue — reverse scoring happens in the arithmetic, not the reading.
+  for (const sub of content.partnership.subtraits) {
+    for (const [i, item] of sub.items.entries()) {
+      const where = `${sub.key} item ${i + 1}`;
+      assert.ok(item.ends, `${where} has no 1/5 anchors`);
+      for (const side of ['low', 'high']) {
+        for (const lang of ['th', 'en']) {
+          const text = item.ends[side] && item.ends[side][lang];
+          assert.ok(text && text.trim(), `${where}.ends.${side}.${lang}`);
+          assert.notEqual(text, item[lang],
+            `${where}.ends.${side}.${lang} just repeats the question`);
+        }
+      }
+      assert.notEqual(item.ends.low.th, item.ends.high.th,
+        `${where} gives the same picture for both ends`);
+    }
+  }
+});
