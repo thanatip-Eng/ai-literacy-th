@@ -111,7 +111,7 @@ copyOverrides: {
     dimRoleDesc: "เลือกกลุ่มสาขาที่คุณเรียน เพื่อคำแนะนำตรงสาย",
     dimSkillDesc: "เข้าใจ → ใช้ → สร้าง",
     dimPartnershipDesc: "คุณนำ AI หรือ AI นำคุณ?",
-    dimensionsNote: "ผลรวมออกมาเป็นรูปแบบการใช้ AI 1 ใน 4 แบบ — ดูด้านล่างเลย"
+    dimensionsNote: "ผลรวมออกมาเป็น 1 ใน 12 แบบ — 4 รูปแบบด้านล่าง คูณสไตล์อีก 3 ทาง"
   },
   en: {
     nameSub: "A nickname works too — it makes the result and image yours",
@@ -119,7 +119,7 @@ copyOverrides: {
     dimRoleDesc: "Pick your field of study for guidance that fits it",
     dimSkillDesc: "Understand → Apply → Build",
     dimPartnershipDesc: "Do you lead AI, or does AI lead you?",
-    dimensionsNote: "It all adds up to 1 of 4 AI-use patterns — see below"
+    dimensionsNote: "It all adds up to 1 of 12 — the 4 patterns below, each split three ways"
   }
 }
   };
