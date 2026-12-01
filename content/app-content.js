@@ -1134,7 +1134,7 @@
          สองช่องที่ฉายาจะซ้ำกับชื่อควอดแรนต์เอง (coach_mixed, director_mixed) ไม่มีฉายา
          คำบรรยายเป็นคำบรรยายล้วน ไม่มีก้าวต่อไป — ก้าวต่อไปยังมาจากควอดแรนต์ */
       cells: {
-        novice_task: {en: "The Starter", nick: {th: "ผู้เริ่มต้นสายงานจริง", en: "The Starter"},
+        novice_task: {en: "The Starter", nick: {th: "ลงสนามจริง", en: "The Starter"},
           text: {th: "คุณเริ่มจากของจริง คืองานที่ต้องส่ง ไม่ใช่การลองเล่น นั่นเป็นจุดเริ่มที่ดีกว่าที่คิด เพราะคุณจะรู้เร็วว่าอะไรใช้ได้จริง สิ่งที่ยังขาดไม่ใช่ความตั้งใจ แต่เป็นจำนวนวิธีที่คุณใช้เป็น — ตอนนี้น่าจะยังอยู่ไม่กี่แบบ",
                  en: "You started with real work — things with a deadline, not experiments. That is a better place to begin than it sounds, because you find out quickly what actually holds up. What is missing is not effort but range: right now you probably use AI in only a few ways."}},
         novice_mixed: {en: "The Newcomer", nick: {th: "นักสำรวจมือใหม่", en: "The Newcomer"},
@@ -1158,10 +1158,10 @@
         autopilot_mixed: {en: "The Fluent User", nick: {th: "ผู้ใช้คล่องมือ", en: "The Fluent User"},
           text: {th: "คุณใช้ได้คล่องทั้งกับงานและกับความคิด ซึ่งคนส่วนใหญ่ยังไปไม่ถึง สิ่งที่ยังไม่เป็นนิสัยคือการหยุดถามว่าอันนี้จริงหรือเปล่า — ความคล่องนั่นแหละที่ทำให้ขั้นตอนนี้ถูกข้ามไปโดยไม่รู้ตัว",
                  en: "You are fluent both at getting things done and at thinking out loud, which most people never reach. What has not become a habit is stopping to ask whether it is true — fluency is exactly what makes that step easy to skip."}},
-        autopilot_idea: {en: "The Fast Ideator", nick: {th: "นักไอเดียความเร็วสูง", en: "The Fast Ideator"},
+        autopilot_idea: {en: "The Fast Ideator", nick: {th: "นักไอเดียมือไว", en: "The Fast Ideator"},
           text: {th: "ไอเดียของคุณมาเร็วและมาเยอะ ซึ่งเป็นข้อได้เปรียบจริง ๆ ข้อเสียคือไอเดียที่ยังไม่ได้ตรวจก็คือไอเดียที่ยังเอาไปใช้ไม่ได้ และยิ่งมาเร็ว ก็ยิ่งไม่ทันได้แยกว่าอันไหนเป็นของคุณ",
                  en: "Ideas come fast and in volume, and that is a real advantage. The catch is that an unchecked idea is one you cannot use yet — and the faster they arrive, the harder it gets to tell which ones were yours."}},
-        director_task: {en: "The Precision Operator", nick: {th: "ผู้คุมความแม่นยำ", en: "The Precision Operator"},
+        director_task: {en: "The Precision Operator", nick: {th: "ผู้คุมงานเป๊ะ", en: "The Precision Operator"},
           text: {th: "คุณใช้คล่องและตรวจแน่น กับงานที่มีรูปแบบชัดเจน ผลที่ได้จึงเชื่อถือได้เกือบทุกครั้ง สิ่งที่ยังไม่ได้ลองคืองานที่ไม่มีคำตอบตายตัว ซึ่งเป็นที่ที่ AI ช่วยได้ต่างไปจากที่คุณเคยเห็น",
                  en: "You are fluent and you check carefully, on work that has a clear shape — so what you produce holds up almost every time. What you have not tried is work with no settled answer, where it helps in a different way than you have seen."}},
         director_mixed: {en: "The Director",

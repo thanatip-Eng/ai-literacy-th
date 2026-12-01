@@ -226,12 +226,18 @@
   .twelve-cell img{
     width:100%;max-width:70px;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block
   }
-  .twelve-cell-name{font-size:.74rem;line-height:1.35;text-align:center;color:var(--muted)}
+  .twelve-cell-name{display:block;text-align:center}
+  .twelve-cell-name .tc-primary{
+    display:block;font-size:.75rem;line-height:1.3;font-weight:600;color:var(--ink)
+  }
+  .twelve-cell-name .tc-secondary{
+    display:block;font-size:.67rem;line-height:1.3;color:var(--muted);margin-top:1px
+  }
   .twelve-cell:hover{border-color:#B99AA8;transform:translateY(-1px)}
   .twelve-cell.on{
     border-color:#8A5A6E;box-shadow:0 0 0 2px rgba(138,90,110,.22);background:#FBF6F8
   }
-  .twelve-cell.on .twelve-cell-name{color:#6E4356;font-weight:600}
+  .twelve-cell.on .tc-primary{color:#6E4356}
   .twelve-detail{
     margin-top:16px;padding:14px 16px;border-left:3px solid #8A5A6E;
     background:#FBF6F8;border-radius:0 12px 12px 0
@@ -3695,9 +3701,21 @@ function renderTwelveGrid(gridId, detailId){
       img.loading = 'lazy';
       img.alt = '';
       img.src = quadrantAvatarSrc(qKey, b.key);
+      /* Both names, the reader's language first — the same rule the rest of
+         the app follows, so EN mode flips these to English-over-Thai on its
+         own rather than needing a special case here. The two cells with no
+         nickname of their own fall back to the quadrant's name. */
+      const nameTh = cell && cell.nick ? cell.nick.th : q.name.th;
+      const nameEn = (cell && cell.en) || q.name.en;
       const label = document.createElement('span');
       label.className = 'twelve-cell-name';
-      label.textContent = cell && cell.nick ? tx(cell.nick) : tx(q.name);
+      const big = document.createElement('span');
+      big.className = 'tc-primary';
+      big.textContent = currentLang === 'th' ? nameTh : nameEn;
+      const small = document.createElement('span');
+      small.className = 'tc-secondary';
+      small.textContent = currentLang === 'th' ? nameEn : nameTh;
+      label.append(big, small);
       btn.append(img, label);
       btn.addEventListener('click', () => {
         box.querySelectorAll('.twelve-cell.on').forEach(el => el.classList.remove('on'));
