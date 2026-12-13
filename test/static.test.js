@@ -420,3 +420,22 @@ test('what gets pasted into Canvas survives its sanitizer', () => {
     assert.equal((box.match(/border-radius:50%/g) || []).length, steps);
   }
 });
+
+test('the micro-feedback payload carries the whole type, not half of it', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const fn = html.slice(html.indexOf('async function submitMicroFeedback'));
+  const body = fn.slice(0, fn.indexOf('\n}'));
+  // quadrant alone names 1 of 4. The result page names 1 of 12, so the band
+  // has to ride along, and the raw score with it — a band can be recomputed
+  // from a number if the cuts are ever retuned, never from a label.
+  for (const key of ['quadrant', 'styleBand', 'styleScore']) {
+    assert.match(body, new RegExp(`\\b${key}:`),
+      `submitMicroFeedback() stopped sending "${key}"`);
+  }
+  // and the on-page notice has to keep saying so, in both languages
+  const L = require('../content/app-content.js').lang;
+  for (const code of ['th', 'en']) {
+    assert.match(L[code].mfbPrivacy, /12/,
+      `mfbPrivacy (${code}) no longer tells the reader the type is sent`);
+  }
+});

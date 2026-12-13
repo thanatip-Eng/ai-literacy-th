@@ -199,8 +199,17 @@ strings for a concise Canvas-facing tone without touching the public copy.
 ## Rules
 
 - Every user-visible string needs a th/en pair — tests fail otherwise
-- Public mode must stay zero-data: no cookies/localStorage/network
-  (authoring mode `?edit=1` and opt-in connect mode are the exceptions)
+- Public mode stores nothing and identifies nobody: no cookies, no
+  localStorage, no student ID, no email, no result submission. Authoring mode
+  `?edit=1` and opt-in connect mode are the exceptions to that. **One network
+  call does happen in public mode and always has**: the micro-feedback box at
+  the foot of the result page, if the reader fills the stars and presses send.
+  It is anonymous and carries only the box's own answers plus the type they
+  got (`quadrant` + `styleBand` + `styleScore`), language and `version`, and
+  `aud: "public"`. `MICRO_FB` reads the config *without* the `connectHosts`
+  gate that `CONNECT` goes through, which is what makes it fire there — so
+  never describe public mode to a user as sending nothing at all, and keep
+  the `mfbPrivacy` string in step with whatever `submitMicroFeedback()` sends
 - Never commit secrets; LTI/session secrets are Vercel env vars only
 - Run `npm test` before every commit
 - License CC BY-NC-SA 4.0; don't use LinkedIn's imagery — the framework

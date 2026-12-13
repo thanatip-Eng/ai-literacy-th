@@ -2495,6 +2495,12 @@ async function submitMicroFeedback(){
     useful: mfbUseful || '',
     note: document.getElementById('mfbNote').value.trim().slice(0, 500),
     quadrant: (window.__res && window.__res.partnership) ? window.__res.partnership.quadrant : '',
+    /* quadrant alone names 1 of 4; with the band it names the 1 of 12 the
+       result page actually shows. The raw score rides along because the
+       40/60 cuts are still provisional — bands can be recomputed from a
+       number, never from a label. Neither says anything about who this is. */
+    styleBand: styleBandKey() || '',
+    styleScore: typeof styleBlockScore() === 'number' ? styleBlockScore() : '',
     lang: currentLang,
     version: 'v6',
     aud: canvasView() ? 'canvas' : 'public'

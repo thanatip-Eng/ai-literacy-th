@@ -79,7 +79,13 @@ test('enabled config points at a real Google Form response endpoint', () => {
   assert.ok(mapped.length > 0, 'enabled config must map at least one field');
 });
 
-const MICRO_FB_FIELDS = ['rating', 'fit', 'useful', 'note', 'quadrant', 'lang', 'version', 'aud'];
+const MICRO_FB_FIELDS = [
+  'rating', 'fit', 'useful', 'note',
+  // quadrant + styleBand together name the 1 of 12 the result page shows;
+  // styleScore is the raw number the bands are cut from
+  'quadrant', 'styleBand', 'styleScore',
+  'lang', 'version', 'aud'
+];
 
 test('microFeedback block is well-formed', () => {
   const m = config.microFeedback;

@@ -350,9 +350,15 @@ widget ถามความพึงพอใจ (ให้ดาว 3 ข้�
 
 การเปิดใช้:
 
-1. สร้าง Google Form ใหม่ มีคำถาม **Short answer 8 ข้อ ไม่บังคับทั้งหมด**:
-   `rating` (1–5), `fit` (1–5), `useful` (1–5), `note`, `quadrant`, `lang`, `version`,
+1. สร้าง Google Form ใหม่ มีคำถาม **Short answer 10 ข้อ ไม่บังคับทั้งหมด**:
+   `rating` (1–5), `fit` (1–5), `useful` (1–5), `note`, `quadrant`,
+   `styleBand` (task / mixed / idea), `styleScore` (0–100), `lang`, `version`,
    `aud` (แหล่งคำตอบ: ระบบส่ง "canvas" หรือ "public" ให้เอง ไว้แยกกลุ่มตอนวิเคราะห์)
+
+   `quadrant` คู่กับ `styleBand` คือ "แบบที่ได้" ครบ 1 ใน 12 ตามที่หน้าผลบอก
+   ถ้ามีแต่ `quadrant` จะได้แค่ 1 ใน 4 คือครึ่งเดียวของผล · `styleScore` คือคะแนนดิบ
+   ที่ย่านถูกตัดมา เก็บไว้เพราะเส้นแบ่ง 40/60 ยังเป็นค่าชั่วคราว ถ้าวันหนึ่งตั้งใหม่
+   ย่านของแถวเก่าคำนวณกลับได้ต่อเมื่อมีตัวเลขดิบ — ทั้งสามช่องไม่ใช่ข้อมูลส่วนบุคคล
 2. Publish + ตั้ง "Collect email = Do not collect" + Limit to 1 response = OFF + Link to Sheets
 3. หา entry ID (Get pre-filled link) แล้วเติมใน `content/connect-config.js → microFeedback`
    (formUrl ใช้ /formResponse) — เติมแล้ว widget แสดงเองทันที formUrl ว่าง = ซ่อน
@@ -367,7 +373,7 @@ widget ถามความพึงพอใจ (ให้ดาว 3 ข้�
 | ชุดข้อมูล | ตั้งค่าที่ | ปลายทาง | ระบุตัวตน |
 |---|---|---|---|
 | **ผลประเมิน** — คะแนนรายระดับ · quadrant · รหัสยืนยัน · อีเมลที่ Canvas ยืนยัน · กลุ่มสาขา · `fieldScore` | `connect-config.js → formUrl` + `fields` | Sheet ของฟอร์มนั้น | **ระบุตัวตนได้** — ใช้ตรวจงาน |
-| **ดาว 3 ข้อ + ช่องแนะนำ** — `rating` `fit` `useful` `note` `quadrant` `lang` `version` `aud` | `connect-config.js → microFeedback` | [AIstyle feedback (public) (Responses)](https://docs.google.com/spreadsheets/d/17pKcDAYaa83nNnReW7_6jgwLM0pMrzIFvQycoEZ56Zc/edit) | **ไม่ระบุตัวตน** |
+| **ดาว 3 ข้อ + ช่องแนะนำ + แบบที่ได้** — `rating` `fit` `useful` `note` `quadrant` `styleBand` `styleScore` `lang` `version` `aud` | `connect-config.js → microFeedback` | [AIstyle feedback (public) (Responses)](https://docs.google.com/spreadsheets/d/17pKcDAYaa83nNnReW7_6jgwLM0pMrzIFvQycoEZ56Zc/edit) | **ไม่ระบุตัวตน** |
 
 สามเรื่องที่ entry ID บอกไม่ได้ แต่ต้องรู้ก่อนเอาข้อมูลไปใช้:
 
