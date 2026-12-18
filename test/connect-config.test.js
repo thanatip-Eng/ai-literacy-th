@@ -96,10 +96,14 @@ test('reflect block, when present, is a link with prefill ids', () => {
   assert.equal(typeof config.reflect.url, 'string');
   // an empty url simply hides the button; a real one must be a link
   if (config.reflect.url) assert.match(config.reflect.url, /^https:\/\//);
-  const ALLOWED = ['receipt', 'quadrant', 'placement', 'discipline', 'promptKeys', 'lang'];
-  for (const [field, id] of Object.entries(config.reflect.params || {})) {
-    assert.ok(ALLOWED.includes(field), `unknown reflect prefill field "${field}"`);
-    assert.equal(typeof id, 'string');
+  const ALLOWED = ['receipt', 'quadrant', 'placement', 'discipline', 'promptKeys', 'lang', 'email'];
+  const blocks = [config.reflect, ...Object.values(config.reflect.byCourse || {})];
+  for (const block of blocks) {
+    if (block.url) assert.match(block.url, /^https:\/\//);
+    for (const [field, id] of Object.entries(block.params || {})) {
+      assert.ok(ALLOWED.includes(field), `unknown reflect prefill field "${field}"`);
+      assert.equal(typeof id, 'string');
+    }
   }
   // The list above is only true if buildReflectUrl can actually produce each
   // one: a field it does not build is dropped without a word at prefill time.

@@ -22,6 +22,7 @@ module.exports = (req, res) => {
   res.end(JSON.stringify({
     authenticated: true,
     email: session.email || '',
-    name: session.name || ''
+    name: session.name || '',
+    course: session.course || ''
   }));
 };

@@ -80,6 +80,23 @@ reflect: {
     // แต่ MS Forms รับ prefill URL ได้ราว 2,000 เท่านั้น ลิงก์จะพังทั้งเส้น
     promptKeys: "r2319ff5bc5004225a71b27e45dc61161",
     lang: ""
+  },
+  // รายวิชาที่ใช้ฟอร์มของตัวเอง — key คือรหัสรายวิชาใน Canvas (course code)
+  // Entaneer Academy (LE-001322): นักศึกษาใช้บัญชี lifelong.cmu.ac.th ฟอร์มหลัก
+  // รับเฉพาะบัญชี มช. จึงใช้ฟอร์มสำเนาที่ "ใครก็ตอบได้" และเติมอีเมลให้แทน
+  byCourse: {
+    "LE-001322": {
+      url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3_GBz1neKUyR2qLf0EqnUbFHRhMYatJPpRAlFIPHozxUNDhVTURYRTY0UUFZUU9SVFA4MjFUT1dDMyQlQCNjPTEu",
+      params: {
+        email: "r25e3ad1cc46445d2a832fea1e68a5c07",
+        receipt: "r24e9a13a212c49258f18cc8e5de5efee",
+        quadrant: "rbebade7353b24aa2ac4fefa93349dbc9",
+        placement: "rb02e89fbcb9b427b8e30275a0c96c148",
+        discipline: "r6c9fd1aa2bd04c4daee72c881cf9b548",
+        promptKeys: "r2319ff5bc5004225a71b27e45dc61161",
+        lang: ""
+      }
+    }
   }
 },
 // micro-feedback widget บนหน้าผล (ไม่ระบุตัวตนทั้งสองโหมด)

@@ -166,7 +166,10 @@ module.exports = async (req, res) => {
   const sessionData = {
     email,
     name: String(params.lis_person_name_full || '').trim(),
-    roles: String(params.roles || '')
+    roles: String(params.roles || ''),
+    // Canvas sends the course code as context_label. The page uses it to send
+    // each course to its own reflection form (connect-config.js reflect.byCourse).
+    course: String(params.context_label || '').trim().slice(0, 100)
   };
   const outcomeUrl = String(params.lis_outcome_service_url || '').trim();
   const sourcedId = String(params.lis_result_sourcedid || '').trim();
