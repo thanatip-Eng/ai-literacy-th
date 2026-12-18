@@ -91,6 +91,25 @@ test('microFeedback block is well-formed', () => {
   }
 });
 
+test('courseCopy only overrides existing string keys, in both languages', () => {
+  if (config.courseCopy === undefined) return;
+  for (const [course, own] of Object.entries(config.courseCopy)) {
+    for (const lang of ['th', 'en']) {
+      for (const [key, value] of Object.entries(own[lang] || {})) {
+        assert.equal(typeof value, 'string', `courseCopy.${course}.${lang}.${key} must be a string`);
+        assert.equal(typeof content.lang[lang][key], 'string',
+          `courseCopy.${course}.${lang}.${key} has no matching string in app-content lang.${lang}`);
+      }
+    }
+    assert.deepEqual(Object.keys(own.th || {}).sort(), Object.keys(own.en || {}).sort(),
+      `courseCopy.${course} th/en must override the same keys`);
+    if (own.disciplineHintPrefix) {
+      assert.equal(typeof own.disciplineHintPrefix.th, 'string');
+      assert.equal(typeof own.disciplineHintPrefix.en, 'string');
+    }
+  }
+});
+
 test('reflect block, when present, is a link with prefill ids', () => {
   if (!config.reflect) return;
   assert.equal(typeof config.reflect.url, 'string');

@@ -2055,7 +2055,7 @@ function renderRoleOptions(){
     lab.textContent = tx(opt.label);
     const sub = document.createElement('span');
     sub.className = 'sub';
-    sub.textContent = student ? tx(opt.hint) : (currentLang === 'th' ? opt.label.en : opt.label.th);
+    sub.textContent = student ? disciplineHintText(opt) : (currentLang === 'th' ? opt.label.en : opt.label.th);
     btn.append(lab, sub);
     btn.onclick = () => pickRole(opt.code);
     box.appendChild(btn);
@@ -2799,6 +2799,7 @@ async function initLtiGate(){
     const j = await r.json();
     if(j && j.authenticated){
       connectIdentity = {email: j.email || '', name: j.name || '', course: j.course || ''};
+      applyCourseCopy();
       renderConnectWhoami();
     } else if(!DEMO_PROFILE){
       show('gate');
@@ -2821,6 +2822,36 @@ function applyConnectCopyOverrides(){
       }
     });
   });
+}
+
+/* Wording for one course, keyed by its Canvas course code. It lands only once
+   /api/me has said which course launched the app, so it is applied on top of
+   copyOverrides and the visible screen is redrawn. */
+function courseCopy(){
+  const course = connectIdentity && connectIdentity.course;
+  const all = CONNECT && CONNECT.courseCopy;
+  return (course && all && all[course]) || null;
+}
+function applyCourseCopy(){
+  const own = courseCopy();
+  if(!own) return;
+  ['th', 'en'].forEach(langKey => {
+    const src = own[langKey];
+    if(!src || typeof src !== 'object') return;
+    Object.entries(src).forEach(([key, value]) => {
+      if(typeof value === 'string' && typeof LANG[langKey][key] === 'string'){
+        LANG[langKey][key] = value;
+      }
+    });
+  });
+  applyI18n();
+  const role = document.getElementById('role');
+  if(role && role.classList.contains('active')) renderRoleOptions();
+}
+function disciplineHintText(opt){
+  const own = courseCopy();
+  const prefix = own && own.disciplineHintPrefix ? tx(own.disciplineHintPrefix) : '';
+  return prefix + tx(opt.hint);
 }
 
 function initConnectMode(){
