@@ -138,6 +138,41 @@ copyOverrides: {
     dimPartnershipDesc: "Do you lead AI, or does AI lead you?",
     dimensionsNote: "It all adds up to 1 of 12 — the 4 patterns below, each split three ways"
   }
+},
+// ข้อความเฉพาะรายวิชา — key คือรหัสรายวิชาใน Canvas (course code) ใช้ทับ copyOverrides
+// อีกชั้นหลังระบบรู้ว่าเปิดมาจากวิชาไหน (key ต้องมีอยู่ใน lang เหมือน copyOverrides)
+// Entaneer Academy (LE-001322) เป็นนักเรียน ม.ปลาย ยังไม่ได้เรียนคณะใด จึงถามสายที่สนใจเรียนต่อ
+// disciplineHintPrefix: ข้อความนำหน้ารายชื่อคณะใต้แต่ละกลุ่ม
+courseCopy: {
+  "LE-001322": {
+    disciplineHintPrefix: {th: "คณะที่เกี่ยวข้อง: ", en: "Related faculties: "},
+    th: {
+      dimRoleName: "สายที่สนใจ",
+      dimRoleDesc: "เลือกสายที่อยากเรียนต่อ เพื่อคำแนะนำตรงสาย",
+      disciplineStepPill: "เลือกสายที่สนใจ",
+      disciplineHead: "คุณสนใจเรียนต่อสายไหน?",
+      disciplineSub: "เลือก 1 ข้อที่ใกล้กับสิ่งที่อยากเรียนต่อในมหาวิทยาลัยที่สุด ยังไม่แน่ใจก็เลือกสายที่สนใจตอนนี้ได้ ตัวอย่างระหว่างทำและคำแนะนำท้ายผลจะปรับตามสายนี้",
+      disciplineInsightLabel: "🎓 สายที่คุณสนใจ",
+      fieldPill: "ลองนึกว่าได้เรียนสายนี้",
+      fieldCheckHead: "📌 สถานการณ์ในสายที่คุณสนใจ",
+      fieldCheckScoreLabel: "คะแนนสถานการณ์ตามสายที่สนใจ",
+      disciplineAdviceHead: "🎓 คำแนะนำสำหรับสายที่คุณสนใจ",
+      disciplineAdviceIntro: "อิงจากสายที่คุณสนใจ และรูปแบบการใช้ AI ที่ออกมา"
+    },
+    en: {
+      dimRoleName: "Field you're interested in",
+      dimRoleDesc: "Pick the field you'd like to study, for guidance that fits it",
+      disciplineStepPill: "Pick a field",
+      disciplineHead: "Which field would you like to study at university?",
+      disciplineSub: "Pick the one closest to what you'd like to study next. Not sure yet? Pick what interests you now — the examples and the guidance at the end follow it.",
+      disciplineInsightLabel: "🎓 Field you're interested in",
+      fieldPill: "Imagine you're studying this",
+      fieldCheckHead: "📌 Situations in the field you're interested in",
+      fieldCheckScoreLabel: "Field scenario score",
+      disciplineAdviceHead: "🎓 Guidance for the field you're interested in",
+      disciplineAdviceIntro: "Based on the field you're interested in and the AI-use pattern in your result"
+    }
+  }
 }
   };
 });
