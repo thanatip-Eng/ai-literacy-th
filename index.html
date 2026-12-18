@@ -1867,7 +1867,7 @@ const CONNECT = (function(){
   return c;
 })();
 const CONNECT_MODE = CONNECT ? (CONNECT.mode === 'form' ? 'form' : 'lti') : null;
-let connectIdentity = null;   // {email, name} verified via /api/me (LTI mode)
+let connectIdentity = null;   // {email, name, course} verified via /api/me (LTI mode)
 let connectStudentId = '';
 let connectPayload = null;
 let connectStatusKey = null;
@@ -2798,7 +2798,7 @@ async function initLtiGate(){
     const r = await fetch('/api/me', {credentials: 'same-origin'});
     const j = await r.json();
     if(j && j.authenticated){
-      connectIdentity = {email: j.email || '', name: j.name || ''};
+      connectIdentity = {email: j.email || '', name: j.name || '', course: j.course || ''};
       renderConnectWhoami();
     } else if(!DEMO_PROFILE){
       show('gate');
@@ -3222,8 +3222,19 @@ function renderReflectLink(){
 /* The reflection form lives outside this app (Canvas, MS Forms, anything with
    a URL). Params prefill it from the result so the instructor's export has the
    scores and the writing on one row. No config, no button, no network. */
+/* One app serves more than one Canvas course. A course listed in
+   reflect.byCourse (keyed by its Canvas course code) gets its own form —
+   the Entaneer Academy course cannot use the main course's form, which only
+   takes CMU accounts. Every other course falls back to the default. */
+function reflectConfig(){
+  const base = CONNECT && CONNECT.reflect;
+  if(!base) return null;
+  const course = connectIdentity && connectIdentity.course;
+  const own = course && base.byCourse && base.byCourse[course];
+  return own || base;
+}
 function buildReflectUrl(){
-  const cfg = CONNECT && CONNECT.reflect;
+  const cfg = reflectConfig();
   if(!cfg || !cfg.url) return '';
   const values = {
     receipt: (connectReceiptInfo && connectReceiptInfo.receipt) || '',
@@ -3235,7 +3246,10 @@ function buildReflectUrl(){
     // characters and Microsoft Forms stops honouring a prefill URL at roughly
     // 2,000. The keys say the same thing in thirty.
     promptKeys: reflectPromptKeys.join('+'),
-    lang: currentLang
+    lang: currentLang,
+    // A form open to anyone does not record who answered, so it carries the
+    // Canvas-verified email instead.
+    email: (connectIdentity && connectIdentity.email) || ''
   };
   const params = [];
   Object.entries(cfg.params || {}).forEach(([field, id]) => {

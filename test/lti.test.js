@@ -177,11 +177,11 @@ test('launch: direct GET access is rejected', async () => {
 
 test('me: reports identity with a valid cookie, anonymous without', () => {
   baseEnv();
-  const token = signSession({email: 'student@cmu.ac.th', name: 'S'}, SESSION_SECRET);
+  const token = signSession({email: 'student@cmu.ac.th', name: 'S', course: 'LE-001322'}, SESSION_SECRET);
   const authed = mockRes();
   me(mockReq({method: 'GET', cookie: `${COOKIE_NAME}=${token}`}), authed);
   assert.deepEqual(JSON.parse(authed.body), {
-    authenticated: true, email: 'student@cmu.ac.th', name: 'S'
+    authenticated: true, email: 'student@cmu.ac.th', name: 'S', course: 'LE-001322'
   });
   const anon = mockRes();
   me(mockReq({method: 'GET'}), anon);
