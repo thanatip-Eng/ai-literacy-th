@@ -21,14 +21,14 @@ th: {
     part2: "ช่วงที่ 2 · ในฟอร์มสะท้อนคิด — 15–20 นาที",
     steps1: [
       "เปิดแอปจากลิงก์ในหน้านี้ — ต้องกดจากใน Canvas เท่านั้น",
-      "ใส่ชื่อ แล้วเลือกกลุ่มสาขาให้ตรงกับคณะที่เรียนจริง",
+      "ใส่ชื่อ แล้วเลือกกลุ่มสาขาให้ตรงกับคณะที่เรียนจริง (นักเรียน ม.ปลาย: เลือกสายที่สนใจเรียนต่อ)",
       "ตอบ 42 ข้อ ตามที่ทำจริง ไม่ใช่ตามที่ควรจะเป็น",
       "อ่านหน้าผล แล้วในการ์ดคำถามสะท้อนคิด กด {ui:คัดลอกไปตอบในฟอร์ม}",
       "ให้ดาวครบ 3 ข้อในกล่องให้คะแนน — ไม่ครบ ปุ่มส่งจะกดไม่ได้",
       "กด {ui:📤 ส่งผลให้ผู้สอน} แล้วแคปรหัสยืนยัน 8 ตัวเก็บไว้ หรือกด {ui:💾 ดาวน์โหลดภาพยืนยัน}"
     ],
     steps2: [
-      "กด {ui:เปิดแบบสะท้อนคิด →} ในกล่องเดียวกัน — 5 ช่องแรกเติมมาให้แล้ว อย่าแก้",
+      "กด {ui:เปิดแบบสะท้อนคิด →} ในกล่องเดียวกัน — ช่องแรก ๆ เติมมาให้แล้ว อย่าแก้",
       "วางคำถามที่คัดลอกไว้ แล้วเขียนคำตอบต่อท้ายแต่ละข้อ",
       "ตอบคำถามข้อสุดท้าย — ให้เวลากับข้อนี้มากที่สุด",
       "กดส่งฟอร์ม แล้วเก็บหน้ายืนยันไว้"
@@ -67,6 +67,7 @@ th: {
     {h: "เลือกกลุ่มสาขาที่คุณเรียน",
      shot: "หน้าเลือกกลุ่มสาขา เห็นปุ่มครบทั้ง 6 กลุ่ม",
      p: "หน้า {ui:คุณเรียนอยู่กลุ่มสาขาใด?} เลือกให้ตรงกับคณะที่เรียนจริง",
+     p2: "นักเรียน ม.ปลาย (Entaneer Academy) หน้านี้จะถามว่า “คุณสนใจเรียนต่อสายไหน?” ให้เลือกสายที่อยากเรียนต่อในมหาวิทยาลัย ยังไม่แน่ใจก็เลือกสายที่สนใจตอนนี้ได้",
      chips: ["สุขภาพและการแพทย์","วิศวกรรมและเทคโนโลยีดิจิทัล","วิทยาศาสตร์และเกษตร","ธุรกิจ เศรษฐศาสตร์ และนโยบาย","มนุษยศาสตร์ สังคมศาสตร์ และการศึกษา","ศิลปะและการออกแบบ"],
      note: "ข้อนี้สำคัญกว่าที่คิด เพราะเปลี่ยนตัวอย่างใต้คำถามทุกข้อ เพิ่มชุดสถานการณ์ในสาขาของคุณอีก 6 ข้อ และเปลี่ยนคำแนะนำท้ายผล เลือกผิดกลุ่มผลจะอ่านไม่ตรงตัว"},
     {h: "ตอบ 42 ข้อ",
@@ -95,8 +96,8 @@ th: {
 
   steps2: [
     {h: "กด {ui:เปิดแบบสะท้อนคิด →} ในกล่องยืนยันเดียวกัน",
-     shot: "MS Form ที่เพิ่งเปิด เห็นว่า 5 ช่องแรกมีค่าเติมมาให้แล้ว",
-     p: "ฟอร์มจะเปิดขึ้นโดยกรอก <b>5 ช่องแรก</b> มาให้อัตโนมัติ — รหัสยืนยัน · รูปแบบการใช้ AI · ระดับทักษะ · กลุ่มสาขา · รหัสชุดคำถาม อย่าแก้อย่าลบทั้งห้าช่อง",
+     shot: "MS Form ที่เพิ่งเปิด เห็นว่าช่องแรก ๆ มีค่าเติมมาให้แล้ว",
+     p: "ฟอร์มจะเปิดขึ้นโดยกรอก <b>ช่องแรก ๆ</b> มาให้อัตโนมัติ — รหัสยืนยัน · รูปแบบการใช้ AI · ระดับทักษะ · กลุ่มสาขา · รหัสชุดคำถาม (ฟอร์มของ Entaneer Academy มีช่องอีเมลเพิ่มเป็นข้อแรก รวม 6 ช่อง) อย่าแก้อย่าลบช่องเหล่านี้",
      p2: "ช่องรหัสชุดคำถามจะหน้าตาเป็นรหัสแปลก ๆ เช่น effort+selfTrust+always — ถูกแล้ว มันไม่ใช่ตัวคำถาม ปล่อยไว้อย่างนั้น",
      note: "ถ้าปิดหน้าผลไปแล้ว: เปิดลิงก์ฟอร์มในหน้า assignment แล้วพิมพ์รหัสยืนยันจากที่แคปไว้เอง ช่องอื่นเว้นว่างได้"},
     {h: "ตอบคำถามสามข้อที่คัดลอกไว้",
@@ -139,14 +140,14 @@ en: {
     part2: "Part 2 · In the reflection form — 15–20 min",
     steps1: [
       "Open the app from the link on this page — it has to be opened from inside Canvas",
-      "Enter your name, then pick the field group your faculty belongs to",
+      "Enter your name, then pick the field group your faculty belongs to (high-school students: pick the field you want to study)",
       "Answer 42 items, the way you actually work rather than the way you think you should",
       "Read the result, then press {ui:Copy these to answer in the form} in the reflection-questions card",
       "Rate all three feedback questions — the submit button stays disabled until you do",
       "Press {ui:📤 Send results to instructor} and screenshot the 8-character code, or press {ui:💾 Download receipt image}"
     ],
     steps2: [
-      "Press {ui:Open the reflection form →} in that same box — the first five fields are filled in for you, leave them alone",
+      "Press {ui:Open the reflection form →} in that same box — the first few fields are filled in for you, leave them alone",
       "Paste the questions you copied, then write your answer under each one",
       "Answer the last question — give this one the most time",
       "Submit the form and keep its confirmation page"
@@ -184,6 +185,7 @@ en: {
     {h: "Pick the field group you study in",
      shot: "The field-group screen with all six buttons visible",
      p: "On {ui:Which field are you studying?}, choose the group your faculty belongs to.",
+     p2: "High-school students (Entaneer Academy) see “Which field would you like to study at university?” instead — pick the field you want to study next. Not sure yet? Pick what interests you now.",
      chips: ["Health & Medicine","Engineering & Digital Technology","Science & Agriculture","Business, Economics & Policy","Humanities, Social Sciences & Education","Art & Design"],
      note: "This matters more than it looks: it changes the example under every question, adds six scenarios from your own field, and changes the advice at the end. Pick the wrong group and the result reads off-target."},
     {h: "Answer 36 items",
@@ -212,8 +214,8 @@ en: {
 
   steps2: [
     {h: "Press {ui:Open the reflection form →} in that same box",
-     shot: "The MS Form just after it opens, with all five fields already filled in",
-     p: "The form opens with <b>five fields</b> already filled in — your code, usage pattern, skill level, field group and question-set code. Do not edit or clear any of them.",
+     shot: "The MS Form just after it opens, with the first few fields already filled in",
+     p: "The form opens with <b>the first few fields</b> already filled in — your code, usage pattern, skill level, field group and question-set code (the Entaneer Academy form also has your email as the first field, six in all). Do not edit or clear any of them.",
      p2: "The question-set field looks like an odd code, e.g. effort+selfTrust+always. That is correct — it is not the questions themselves. Leave it as it is.",
      note: "If you closed the page: open the form link on the assignment page and type your code in. The other fields can stay empty."},
     {h: "Answer the three questions you copied",
